@@ -40,6 +40,16 @@ a { color: var(--link); text-underline-offset: 2px; }
 a:hover { text-decoration-thickness: 2px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
+/* support banner */
+.support { background: #fff7d6; border-bottom: 1px solid #ecd889; color: #3b3207; }
+.support p { margin: 0; padding: 10px 0; font-size: .98rem; }
+.support a { color: #0b4ea2; font-weight: 600; }
+.flag { display: inline-block; width: 18px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 2px; background: linear-gradient(#0057b7 50%, #ffd700 50%); }
+@media (prefers-color-scheme: dark) {
+  .support { background: #2b2610; border-bottom-color: #5a4c14; color: #f3e7b5; }
+  .support a { color: #9cc7ff; }
+}
+
 /* header */
 header.hero { border-bottom: 1px solid var(--line); background: var(--soft); }
 header.hero .wrap { padding-top: 36px; padding-bottom: 28px; }

@@ -1,5 +1,7 @@
 # Suzuki Swift 2024+ DIY knowledge base
 
+> This was a lot of effort to put together. If you appreciate it, please donate to Ukraine's needs through [Come Back Alive (savelife.in.ua)](https://savelife.in.ua/), a very reputable foundation I donate to regularly myself.
+
 **Site: https://mascza.github.io/suzuki-swift-2024/**
 
 Notes, measurements and free templates for the 2024-onwards Suzuki Swift:
