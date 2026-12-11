@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mascza.github.io/suzuki-swift-2024/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-01-gravel-track.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-02-roadside-side-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-03-mirror-mountain-road.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-04-sunset-stop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-05-ferry-car-deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-06-olive-grove-camp.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-07-camp-kitchen-cooler-boxes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-08-camp-chairs-tent.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/trip/trip-09-night-sky.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/spare-well-cut-plan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/spare-well-paper-templates.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/door-damping-overview-right.png</image:loc></image:image>
+    <image:image><image:loc>https://mascza.github.io/suzuki-swift-2024/assets/og-card.png</image:loc></image:image>
   </url>
 </urlset>
