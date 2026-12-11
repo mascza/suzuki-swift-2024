@@ -371,7 +371,7 @@
 </tbody></table></div>
 <div class="viewer" id="viewer-scan">
   <p><b>3D: trunk / spare-wheel well scan</b> <span class="muted">(preview with a lighter texture, 0.9 MB; the full-resolution scan is under <a href="#downloads">Downloads</a>)</span></p>
-  <button class="btn" type="button" data-src="assets/trunk-scan-preview.glb" data-alt="Scaniverse LiDAR scan of the Suzuki Swift 2024 boot and spare-wheel well">Show 3D scan</button>
+  <button class="btn" type="button" data-src="assets/trunk-scan-preview.glb" data-orbit="0deg 30deg auto" data-alt="Scaniverse LiDAR scan of the Suzuki Swift 2024 boot and spare-wheel well">Show 3D scan</button>
 </div>
 
 <h3 id="cutplan">2.3 The cut plan (v15, all Dynamat Xtreme)</h3>
@@ -585,6 +585,7 @@ document.querySelectorAll('.viewer button[data-src]').forEach(function (btn) {
     mv.setAttribute('touch-action', 'pan-y');
     mv.setAttribute('shadow-intensity', '0.6');
     mv.setAttribute('exposure', '1.1');
+    if (btn.getAttribute('data-orbit')) mv.setAttribute('camera-orbit', btn.getAttribute('data-orbit'));
     box.replaceChild(mv, btn);
   });
 });
