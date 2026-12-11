@@ -30,7 +30,7 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 | `wrangler.jsonc` | Worker settings |
 | `index.html`, `404.html` | send old links on mascza.github.io/suzuki-swift-2024/ to zabriskie.fyi |
 
-To change the site, edit `src/`, run `python3 src/build.py` and commit `src/` and `site/` together. Pushing to `main` deploys through Cloudflare Workers Builds (`npx wrangler deploy`).
+To change the site, edit `src/`, run `python3 src/build.py` and commit `src/` and `site/` together. Pushing to `main` deploys through Cloudflare Workers Builds (`npx wrangler deploy`). That needs the GitHub app "Cloudflare Workers and Pages" to have access to this repository (GitHub > Settings > Applications > Cloudflare Workers and Pages > Repository access). Without it a push builds nothing: then Workers & Pages > zabriskie-fyi > Deployments > View build history > Retry build deploys the latest `main`.
 
 Inside a page, `{{M}}` … `{{I}}` are source tags, `[[slug#id]]` links to a section with its number, `{{dl:files/x.pdf|Label}}` is a download button, `{{model:…}}` a 3D viewer and `{{youtube:…}}` a video that loads only on request. `build.py` explains all of them at the top.
 
