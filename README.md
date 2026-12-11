@@ -1,35 +1,52 @@
-# Suzuki Swift 2024+ DIY knowledge base
+# zabriskie.fyi: Suzuki Swift 2024+ workshop notes
 
 > This was a lot of effort to put together. If you appreciate it, please donate to Ukraine's needs through [Come Back Alive (savelife.in.ua)](https://savelife.in.ua/), a very reputable foundation I donate to regularly myself.
 
-**Site: https://mascza.github.io/suzuki-swift-2024/**
+**Site: https://zabriskie.fyi/**
 
 Notes, measurements and free templates for the 2024-onwards Suzuki Swift:
 Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 1.2 Dualjet Hybrid (series UZ, type AOL312), Australia Swift Hybrid (UZ).
 
-- **Sound quality on the factory head unit**: speakers compared, the chosen Focal PS 165 FSE, adapter ring, door damping (after AQUA's ZCEDS kit) and wiring notes.
-- **Spare-wheel well damping** with Dynamat Xtreme: 3D scan, 15-piece cut plan on four 81 × 45 cm sheets, 1:1 A4 templates.
-- **Spare wheel**: what Suzuki sells, and why a 115-wide space saver on a short-offset wheel lies flat in the well.
-- **Road-tested**: a 7,000 km fully loaded camping trip with photos, what fits in the car, emergency kit, tyres (CrossClimate 3 in 195/55 R16), real-world fuel consumption (1.2 Dualjet Hybrid 5MT), paint and corrosion.
+| Chapter | What |
+|---|---|
+| 1. Speaker upgrade | twelve 165 mm sets compared for the factory head unit, the Focal PS 165 FSE, the adapter ring |
+| 2. Door damping | AQUA's pre-cut kit and video, 1:1 templates for both front doors |
+| 3. Spare-wheel well damping | Dynamat Xtreme, the 3D scan, a 15-piece cut plan on four 81 × 45 cm sheets |
+| 4. Spare wheel | why a 115-wide space saver on a short-offset wheel lies flat in the well |
+| 5. Road trip | 7,000 km fully loaded: route, photos, packing, emergency kit |
+| 6. Tyres and fuel | CrossClimate 3 in 195/55 R16, real-world fuel consumption |
+| 7. Paint, rust and floor noise | touch-up paint, the order of damping and cavity wax, underbody notes |
+| 8. Which Swift is this? | names and codes by market |
 
-## Files
+## How the site is built
 
 | Path | What |
 |---|---|
-| `index.html` | the page |
-| `files/suzuki-swift-2024-focal-speaker-adapter-ring-h18.stl` | speaker adapter ring for the Focal PS 165 FSE / FE / 165 SF on the Suzuki door pattern, 18 mm, print two (ABS / ASA / PC-CF) |
-| `files/suzuki-swift-2024-focal-speaker-adapter-v0.scad` | parametric alternative (OpenSCAD), untested |
-| `files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl` | the parametric one rendered at h = 20 mm |
-| `files/suzuki-swift-2024-spare-wheel-well-dynamat-templates-v15.pdf` | spare-wheel well cut templates, 4 × Dynamat Xtreme 81 × 45 cm, 36 A4 pages at 1:1 |
-| `files/suzuki-swift-2024-front-door-damping-templates-v5.pdf` | front-door damping templates (after AQUA's ZCEDS kit), 19 A4 pages |
-| `files/suzuki-swift-2024-trunk-spare-wheel-well-scan.glb` | Scaniverse LiDAR scan of the boot and spare-wheel well |
-| `assets/` | stylesheet, diagram, 3D previews, page images, social card |
-| `assets/trip/` | trip photos (people cropped or retouched out, number plates blurred) with 640 × 480 thumbnails |
+| `src/content/*.html` | one file per page: settings as JSON in the first comment, then the page's HTML |
+| `src/site.json` | quick answers, downloads, updates, photo gallery, codes, donation and footer text, Turnstile site key |
+| `src/build.py` | turns the two above into `site/` (pages, `search.json`, `sitemap.xml`, `robots.txt`) |
+| `site/` | the published site: `assets/` (CSS, JS, fonts, images, 3D previews), `files/` (downloads), `_headers` |
+| `worker/index.js` | Cloudflare Worker: `POST /api/contact`; everything else is served from `site/` |
+| `wrangler.jsonc` | Worker settings |
+| `index.html`, `404.html` | send old links on mascza.github.io/suzuki-swift-2024/ to zabriskie.fyi |
+
+To change the site, edit `src/`, run `python3 src/build.py` and commit `src/` and `site/` together. Pushing to `main` deploys through Cloudflare Workers Builds (`npx wrangler deploy`).
+
+Inside a page, `{{M}}` … `{{I}}` are source tags, `[[slug#id]]` links to a section with its number, `{{dl:files/x.pdf|Label}}` is a download button, `{{model:…}}` a 3D viewer and `{{youtube:…}}` a video that loads only on request. `build.py` explains all of them at the top.
+
+No third-party requests until a visitor asks: fonts and the 3D viewer are served from the site, the YouTube video loads on play, and Cloudflare Turnstile loads only on the contact page. `site/_headers` enforces this with a Content-Security-Policy.
+
+## Contact form
+
+The form posts to `/api/contact`. The Worker checks the Turnstile token and sends the message through Cloudflare Email Sending from `website@send.zabriskie.fyi`. Two secrets live only in the Cloudflare dashboard (Workers & Pages > zabriskie-fyi > Settings > Variables and secrets), never in this repo:
+
+- `TURNSTILE_SECRET_KEY`: the secret key of the Turnstile widget "zabriskie.fyi contact form"
+- `CONTACT_TO`: the inbox; it must be a verified destination address in Cloudflare Email Service
 
 ## Corrections
 
-Measured something on your own Swift (door depth, hole spacing, spare-wheel fit)? Open an issue.
+Measured something on your own Swift (door depth, hole spacing, spare-wheel fit)? Use the [contact form](https://zabriskie.fyi/contact/) or open an issue.
 
 ## Licence
 
-Text, scan, spare-well templates and the adapter ring: CC BY 4.0. Parametric adapter: CC BY-SA 4.0 (peg pockets after zarkov1994's Thingiverse 6607869 Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use. Not affiliated with Suzuki or any maker or shop named.
+Text, scan, spare-well templates and the adapter ring: CC BY 4.0. Parametric adapter: CC BY-SA 4.0 (peg pockets after zarkov1994's Thingiverse 6607869 Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use. Photos: © the author. Barlow font: SIL Open Font License (`site/assets/fonts/OFL-Barlow.txt`). model-viewer: Apache 2.0. Not affiliated with Suzuki or any maker or shop named.

@@ -1,0 +1,123 @@
+<!--meta {
+  "slug": "spare-wheel-well", "kind": "chapter", "num": 3, "nav": "Spare-wheel well damping",
+  "h1": "Spare-wheel well damping with Dynamat Xtreme",
+  "title": "Suzuki Swift 2024 spare-wheel well damping: Dynamat Xtreme cut templates and 3D scan",
+  "description": "Free 1:1 cut templates and a 3D scan for damping the 2024+ Suzuki Swift spare-wheel well with four 81 × 45 cm Dynamat Xtreme sheets: why a thin mat, pros and cons, the cut plan, printing and the install order.",
+  "lede": "The 2024 Swift's boot has an empty spare-wheel well under the floor board. We scanned it with an iPhone, unfolded its curved walls into flat pieces and nested them on four sheets of Dynamat Xtreme.",
+  "card": "Why a thin mat is worth it, a LiDAR scan of the boot, and a 15-piece cut plan printed 1:1 on A4.",
+  "images": ["assets/spare-well-cut-plan.jpg", "assets/spare-well-paper-templates.jpg"]
+} -->
+<div class="inshort">
+  <h2>In short</h2>
+  <ul>
+    <li><b>Material:</b> four 81 × 45 cm sheets of Dynamat Xtreme (1.46 m² bought, 0.94 m² used), €32.50 a sheet at a Dutch shop.</li>
+    <li><b>Templates:</b> 15 pieces on a 36-page PDF of A4 tiles at 1:1 ([[#cutplan]]).</li>
+    <li><b>Holes:</b> Ø70 mm over the three drain plugs and the centre boss, so the plugs and a spare-wheel hold-down stay usable.</li>
+    <li><b>You also need:</b> a printer, a stapler or tape for joining the paper, scissors, degreaser and a roller.</li>
+  </ul>
+</div>
+
+<h2 id="dynamat">Why Dynamat Xtreme: thin is the point</h2>
+<p>A damping mat (a constrained-layer damper) stops sheet metal from ringing by turning bending vibration into heat. A thin, stiff foil over a viscoelastic butyl layer does the work, so more thickness mainly adds weight and height.</p>
+<div class="tbl"><table class="kv">
+<thead><tr><th colspan="2">Dynamat Xtreme, from the maker's datasheet {{M}}</th></tr></thead>
+<tbody>
+<tr><th>Construction</th><td>butyl core, 4 mil (0.1 mm) aluminium constraining layer, release liner</td></tr>
+<tr><th>Thickness and mass</th><td>1.7 mm, 2.20 kg/m²</td></tr>
+<tr><th>Loss factor, ASTM E756 at 200 Hz</th><td>0.081 at −10 °C, 0.240 at 0 °C, 0.257 at 10 °C, <b>0.417 at 20 °C</b>, 0.259 at 30 °C (1 mm bare steel: about 0.001)</td></tr>
+<tr><th>Peel strength</th><td>74.8 N/cm (42.6 lb/in) on cold steel</td></tr>
+<tr><th>Temperature</th><td>works best from −10 to +60 °C; withstands −54 to +149 °C</td></tr>
+<tr><th>Other</th><td>resistant to water and mineral oils; meets FMVSS 302 (flammability)</td></tr>
+<tr><th>Sheet</th><td>18 × 32 in (457 × 813 mm)</td></tr>
+</tbody></table></div>
+
+<div class="grid-2 wide">
+<div>
+<h3 id="pros">Pros</h3>
+<ul>
+  <li><b>Thin (1.7 mm):</b> the boot floor board still sits flat, and in a door it keeps the factory clearance to the glass and the door card.</li>
+  <li><b>Light (2.2 kg/m²):</b> a 2 mm Silent Coat mat is about 3 kg/m² (seller figure), so Dynamat damps the same panel with less weight.</li>
+  <li><b>Published numbers:</b> a loss-factor curve and a peel strength. Most budget mats publish neither; we found none for Silent Coat or 4ever Silent.</li>
+  <li><b>Butyl, not bitumen.</b> Bitumen-based mats, common at the cheap end, can soften and smell in a hot car. Check that the datasheet says butyl.</li>
+  <li>Cuts with scissors and follows the well's curved walls without lifting.</li>
+</ul>
+</div>
+<div>
+<h3 id="cons">Cons</h3>
+<ul>
+  <li><b>Price:</b> €32.50 per 81 × 45 cm sheet at a Dutch shop (about €89/m²); the well takes four sheets.</li>
+  <li><b>Cold:</b> at 0 °C it gives about 60 % of its 20 °C damping, at −10 °C about a fifth. All butyl mats lose damping in the cold; Dynamat simply publishes the curve.</li>
+  <li>The 0.1 mm foil dents and tears. Roll it firmly from the middle outwards and don't crease it.</li>
+  <li>It damps panel resonance only. It is not a barrier or an absorber: airborne tyre roar needs a decoupled mass layer with near-complete coverage.</li>
+  <li>Fit it warm. Dynamat says neither the mat nor the panel should be below room temperature. Degrease first.</li>
+</ul>
+</div>
+</div>
+<p><b>Why not a cheaper mat?</b> Cheap mats are usually thicker and heavier for the same damping job, and rarely publish any data. Under a floor board, and in doors with glass behind, thin matters more than cheap, and on a few square metres the saving is small.</p>
+
+<h2 id="scan">The 3D scan</h2>
+<p>A Scaniverse LiDAR scan of the boot, processed in Python: cross-sections for the measurements, the curved wall strips flattened with as-rigid-as-possible parameterisation (libigl), then the pieces nested onto the sheets. {{I}}</p>
+<div class="tbl"><table class="kv">
+<thead><tr><th colspan="2">Measured on the scan</th></tr></thead>
+<tbody>
+<tr><th>Well width at mid-height</th><td>≈ 667 mm</td></tr>
+<tr><th>Rear wall to front wall</th><td>≈ 665 mm</td></tr>
+<tr><th>Depth</th><td>≈ 110–150 mm</td></tr>
+<tr><th>Side drain plugs</th><td>≈ 450 mm apart, centre to centre; plugs Ø65–67 mm</td></tr>
+<tr><th>Drain plugs</th><td>3 (left, right, rear)</td></tr>
+<tr><th>Centre boss (spare-wheel hold-down)</th><td>dome and collar, Ø40 mm</td></tr>
+<tr><th>Wall radius to flat floor</th><td>the flat floor starts ≈ 13 mm past the end of the radius (median)</td></tr>
+</tbody></table></div>
+{{model:assets/trunk-scan-preview.glb|Boot and spare-wheel well scan|Scaniverse LiDAR scan of the Suzuki Swift 2024 boot and spare-wheel well|0deg 30deg auto|assets/img/poster-trunk-scan.webp}}
+<p class="muted">The viewer shows a lighter copy (0.9 MB). The full-resolution scan is on the <a href="/downloads/#spare-wheel-well">downloads page</a>.</p>
+
+<h2 id="cutplan">The cut plan</h2>
+<figure class="fig">
+  <a href="/files/suzuki-swift-2024-spare-wheel-well-dynamat-templates-v15.pdf"><img src="/assets/spare-well-cut-plan.jpg" width="1400" height="1112" loading="lazy" alt="Suzuki Swift 2024 spare-wheel well cut plan over the 3D scan, seen from above: Dynamat Xtreme wall strips W1a to W4, shelf pieces S1a to S3b, floor strips FL, FC and FR, round holes over the drain plugs and centre boss"></a>
+  <figcaption>Where each piece goes, seen from above, standing at the open tailgate (page 1 of the PDF, version 15).</figcaption>
+</figure>
+<div class="actions">{{dl:files/suzuki-swift-2024-spare-wheel-well-dynamat-templates-v15.pdf|Well templates, 36 pages}}</div>
+<div class="tbl"><table>
+<thead><tr><th>Sheet (810 × 450 mm, foil side up)</th><th>Pieces</th><th class="num">Used</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>walls W3, W1a, W2a; shelves S1b, S2a, S3b, S3a</td><td class="num">84 %</td></tr>
+<tr><td>2</td><td>walls W4, W1b, W2b; shelves S1a, S2b</td><td class="num">78 %</td></tr>
+<tr><td>3</td><td>floor FC and FL, 10 mm apart</td><td class="num">–</td></tr>
+<tr><td>4</td><td>floor FR; a spare strip of 810 × 228 mm kept for later</td><td class="num">–</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Walls</b> in a ring with 10 mm laps at all six joints. They run 25 mm past the end of the radius onto the floor, under the floor strips, and fold 15 mm over the rim (W4: 10 mm).</li>
+  <li><b>Floor:</b> three strips, FL, FC and FR, 220 mm wide and 635, 681 and 640 mm long, butt-jointed at straight seams. Their outline runs about 1 cm up the bottom curve.</li>
+  <li><b>Shelves</b> (the flat areas around the well): S1a/S1b, S2a/S2b, S3a/S3b with 8–10 mm laps. Labels on the templates say which edge goes on top.</li>
+  <li><b>Holes:</b> Ø70 over all three drain plugs and the centre boss, so the plugs stay serviceable and a spare-wheel hold-down still works. At least 46 mm of material remains around each hole.</li>
+  <li>The pieces total about 0.94 m² of the 1.46 m² bought. They are at least 3.7 mm apart and at least 2 mm from the sheet edges.</li>
+  <li><b>Not covered:</b> anything forward of the front limit line, the plugs and the boss, and the rear sill under the trim. Metal under the carpet lip wasn't visible in the scan, so trim S3a/S3b and the top of W4 to fit.</li>
+</ul>
+
+<h2 id="print">Printing the templates</h2>
+<ol>
+  <li>The PDF has 36 pages: an overview, two sheet-plan pages and 33 A4 tiles at 1:1 (empty tiles aren't printed).</li>
+  <li>Print at <b>100 %, actual size</b>, not "fit to page". Check the 100 mm scale bar on a tile with a ruler.</li>
+  <li>Join the tiles on their registration marks. A <b>stapler</b> is the easiest and fastest way; tape works too.</li>
+  <li>Cut the paper and trace onto the mat. The plans are drawn <b>foil side up</b>: if you trace on the release liner, turn the paper over.</li>
+</ol>
+<p>The material is flexible, so small gaps can be patched from the spare strip.</p>
+<figure class="fig">
+  <img src="/assets/spare-well-paper-templates.jpg" width="1600" height="936" loading="lazy" alt="Printed paper templates S1a, W2b, W1b, S2b and W4 for the Suzuki Swift spare-wheel well, stapled together and laid out on a Dynamat Xtreme sheet">
+  <figcaption>Sheet 2 in paper: S1a, W2b, W1b, S2b and W4, A4 tiles stapled together and laid out on a Dynamat Xtreme sheet.</figcaption>
+</figure>
+
+<h2 id="install">Install order</h2>
+<ol>
+  <li>Walls in a ring: W2a, W2b, W3, W4, W1a, W1b. They fold onto the rim.</li>
+  <li>Floor: FC first (holes over the boss and the rear plug), then FL and FR butted to it.</li>
+  <li>Shelves S1a, S1b, S2a, S2b, S3a, S3b, from the rim outwards, over the folds.</li>
+</ol>
+<div class="note"><b>Room for a spare:</b> the Ø70 hole over the centre boss keeps the hold-down free for a space saver ([[spare-wheel]]).</div>
+
+<section class="sources">
+<h2>Sources for this chapter</h2>
+<ul>
+  <li>Dynamat Xtreme datasheet: <a href="https://cdn.shopify.com/s/files/1/0551/9651/6552/files/DYNAMAT_DYN10420_DATASHEET.pdf">DYN10420 (PDF)</a></li>
+</ul>
+</section>

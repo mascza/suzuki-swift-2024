@@ -1,0 +1,45 @@
+<!--meta {
+  "slug": "contact", "kind": "page", "nav": "Contact",
+  "h1": "Contact",
+  "title": "Contact",
+  "description": "Send a correction, a measurement from your own Suzuki Swift 2024+, or a question about these notes.",
+  "lede": "Corrections, measurements from your own Swift (door depth, hole spacing, a spare wheel that fits) and questions are all welcome. Messages go straight to my inbox."
+} -->
+<form class="contact-form" action="/api/contact" method="post" data-contact novalidate>
+  <div class="fields">
+    <label class="field">
+      <span>Name</span>
+      <input type="text" name="name" autocomplete="name" required maxlength="120">
+    </label>
+    <label class="field">
+      <span>Email <span class="hint">so I can reply</span></span>
+      <input type="email" name="email" autocomplete="email" required maxlength="200" inputmode="email">
+    </label>
+    <label class="field wide">
+      <span>About</span>
+      <select name="topic">
+        <option value="Question">A question</option>
+        <option value="Correction">A correction</option>
+        <option value="Measurement">A measurement or fit report</option>
+        <option value="Other">Something else</option>
+      </select>
+    </label>
+    <label class="field wide">
+      <span>Message</span>
+      <textarea name="message" rows="7" required maxlength="6000"></textarea>
+    </label>
+    <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+  </div>
+  <div class="check" data-check data-state="checking">
+    <p class="check-line">Human check: <span class="check-state" data-check-state>Checking</span></p>
+    <div class="captcha" data-turnstile data-sitekey="{{turnstile}}"></div>
+  </div>
+  <div class="form-actions">
+    <button class="btn" type="submit" data-submit><span data-submit-label>Send message</span></button>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+  </div>
+  <noscript><p class="caution">The form needs JavaScript for its human check. You can also <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue on GitHub</a>.</p></noscript>
+</form>
+<p class="done" data-done hidden tabindex="-1">Thank you. Your message is on its way.</p>
+<p class="muted small" style="margin-top:1.6rem">The human check is Cloudflare Turnstile. It usually passes without you doing anything; it shows a box to tick only when it is unsure. Your message is sent by email and not stored on this site. You can also <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue on GitHub</a>.</p>
+<script src="{{v:/assets/js/contact.js}}" defer></script>

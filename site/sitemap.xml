@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://zabriskie.fyi/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/img/hero-1200.jpg</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/speakers/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/adapter-pattern.svg</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/door-damping/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/door-damping-overview-right.png</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/spare-wheel-well/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/spare-well-cut-plan.jpg</image:loc></image:image><image:image><image:loc>https://zabriskie.fyi/assets/spare-well-paper-templates.jpg</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/spare-wheel/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://zabriskie.fyi/road-trip/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/trip/trip-01-gravel-track.jpg</image:loc></image:image><image:image><image:loc>https://zabriskie.fyi/assets/trip/trip-02-roadside-side-view.jpg</image:loc></image:image><image:image><image:loc>https://zabriskie.fyi/assets/trip/trip-05-ferry-car-deck.jpg</image:loc></image:image><image:image><image:loc>https://zabriskie.fyi/assets/trip/trip-06-olive-grove-camp.jpg</image:loc></image:image><image:image><image:loc>https://zabriskie.fyi/assets/trip/trip-07-camp-kitchen-cooler-boxes.jpg</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/tyres-and-fuel/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/trip/trip-02-roadside-side-view.jpg</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/paint-and-rust/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://zabriskie.fyi/model-codes/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://zabriskie.fyi/faq/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://zabriskie.fyi/downloads/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://zabriskie.fyi/sources/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://zabriskie.fyi/contact/</loc><lastmod>2026-12-11</lastmod></url>
+</urlset>

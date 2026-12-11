@@ -1,0 +1,27 @@
+// Cloudflare Worker that serves the built site (./site) and the contact form endpoint (/api/contact).
+// Pushing to main deploys it through Workers Builds (deploy command: npx wrangler deploy).
+// Secrets are set in the Cloudflare dashboard, never here:
+//   TURNSTILE_SECRET_KEY  secret key of the Turnstile widget "zabriskie.fyi contact form"
+//   CONTACT_TO            inbox for the messages (a verified destination address in Cloudflare Email Service)
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "zabriskie-fyi",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-15",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Cloudflare Email Sending. The sender domain send.zabriskie.fyi is onboarded there.
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "CONTACT_FROM": "website@send.zabriskie.fyi"
+  },
+  "observability": { "enabled": true },
+  // The site's address. www.zabriskie.fyi is sent to https://zabriskie.fyi by a Redirect Rule in the dashboard.
+  "routes": [{ "pattern": "zabriskie.fyi", "custom_domain": true }],
+  // The workers.dev address stays on as a preview; site/_headers marks it noindex.
+  "workers_dev": true
+}
