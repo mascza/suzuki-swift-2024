@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suzuki Swift 2024+ (ZCEDS, UZ, SWIFT VI) DIY: speakers, sound damping, spare wheel</title>
+<meta name="description" content="Speaker upgrade on the factory head unit, door and spare-wheel-well damping with Dynamat Xtreme, 1:1 cut templates, a 3D-printable speaker adapter and spare-wheel options for the 2024+ Suzuki Swift (ZCEDS, ZDEDS, ZCDDS, ZDDDS; series UZ; SWIFT VI).">
+<meta name="keywords" content="Suzuki Swift 2024, Suzuki Swift 2025, Swift ZCEDS, ZDEDS, ZCDDS, ZDDDS, Swift UZ, SWIFT VI, Swift Hybrid, 1.2 Dualjet Hybrid, Swift 7th generation, スイフト ZCEDS, スイフト スピーカー交換, スイフト デッドニング, Focal PS 165 FSE, Dynamat Xtreme, spare wheel well, space saver 125/70 R16">
+<link rel="canonical" href="https://mascza.github.io/suzuki-swift-2024/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Suzuki Swift 2024+ (ZCEDS / UZ) DIY knowledge base">
+<meta property="og:description" content="Speakers, door and spare-well damping templates, speaker adapter STL and spare-wheel notes for the 2024+ Suzuki Swift.">
+<meta property="og:url" content="https://mascza.github.io/suzuki-swift-2024/">
+<meta property="og:image" content="https://mascza.github.io/suzuki-swift-2024/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3ESW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Suzuki Swift 2024+ (ZCEDS / ZDEDS / ZCDDS, series UZ): speaker upgrade, sound damping and spare wheel",
+  "description": "DIY knowledge base for the 2024+ Suzuki Swift: front speaker choice for the factory head unit, door and spare-wheel-well damping with cut templates, a 3D-printable speaker adapter and spare-wheel options.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-11",
+  "url": "https://mascza.github.io/suzuki-swift-2024/",
+  "image": "https://mascza.github.io/suzuki-swift-2024/assets/og-card.png",
+  "author": {"@type": "Person", "name": "mascza", "url": "https://github.com/mascza"},
+  "about": {
+    "@type": "Car",
+    "name": "Suzuki Swift (2024 onwards)",
+    "brand": {"@type": "Brand", "name": "Suzuki"},
+    "model": "Swift",
+    "vehicleModelDate": "2024",
+    "alternateName": ["Suzuki Swift UZ", "SWIFT VI (ZC, ZD)", "ZCEDS", "ZDEDS", "ZCDDS", "ZDDDS", "Swift Hybrid", "Suzuki Swift 1.2 Dualjet Hybrid", "スイフト 5代目"]
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Suzuki Swift · 2024 onwards · DIY knowledge base</p>
+    <h1>Suzuki Swift 2024+ (ZCEDS / ZDEDS, series UZ): speaker upgrade, sound damping and spare wheel</h1>
+    <p class="lede">Notes, measurements and free templates from one owner's 2025 Swift 1.2 Dualjet Hybrid (EU spec, left-hand drive, built in Japan). Each claim says where it comes from, and anything not yet checked on the car is marked as such.</p>
+    <ul class="codes" aria-label="Names and codes this page applies to">
+      <li><b>ZCEDS</b> hybrid 2WD</li>
+      <li><b>ZDEDS</b> hybrid 4WD</li>
+      <li><b>ZCDDS / ZDDDS</b> non-hybrid (Japan)</li>
+      <li>Series <b>UZ</b></li>
+      <li>EU parts catalogues: <b>SWIFT VI (ZC, ZD)</b>, <b>AOL312</b></li>
+      <li>Suzuki Germany / ADAC: <b>7th generation</b></li>
+      <li>Australia: <b>Swift Hybrid</b> (UZ)</li>
+      <li>Japan: <b>スイフト 5代目</b></li>
+    </ul>
+    <p class="updated">Last updated 11 December 2026 · <a href="#model">Which Swift is this?</a> · <a href="#downloads">Downloads</a></p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wrap">
+    <ol>
+      <li><a href="#sound">1. Sound quality</a></li>
+      <li><a href="#doors">1.6 Door damping</a></li>
+      <li><a href="#trunk">2. Spare-wheel well damping</a></li>
+      <li><a href="#spare">3. Spare wheel</a></li>
+      <li><a href="#notes">4. Related notes</a></li>
+      <li><a href="#model">5. Model codes</a></li>
+      <li><a href="#downloads">6. Downloads</a></li>
+      <li><a href="#sources">7. Sources</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<p class="legend" style="margin-top:22px">Source tags: <span class="tag">M</span> manufacturer document · <span class="tag">R</span> retailer listing · <span class="tag">T</span> magazine test · <span class="tag">U</span> owner or shop report · <span class="tag">I</span> our calculation or inference. Prices are what we saw in December 2026.</p>
+
+<!-- ============================================================ 1. SOUND -->
+<section id="sound">
+<h2>1. Sound quality on the factory head unit</h2>
+
+<div class="summary">
+  <p><b>Goal:</b> clearer sound and less road noise while keeping the factory 9-inch head unit, with no amplifier or DSP. Damp the front doors, then replace the front speakers. The rear speakers stay factory for now.</p>
+  <p><b>Chosen front set:</b> <span class="pick">Focal PS 165 FSE</span> (Flax Evo, slim): the shallowest of the sets we compared, 4 Ω, and made in France. The plan: an adapter ring over the Suzuki three-hole pattern, and the tweeter in the factory sail-panel position.</p>
+  <p><b>Inspired by:</b> <a href="https://akaike-ccs.com/swiftzcedsspeaker/">Akaike's ZCEDS install</a> (Bewith Reference AM, Japan) and <a href="https://aqua-alarm.com/?pid=180952113">AQUA's pre-cut door kit</a> with its <a href="#aqua-video">install video</a>.</p>
+</div>
+
+<h3 id="factory">1.1 What the factory system is</h3>
+<ul>
+  <li>Six-speaker cars have a 16 cm woofer in each front door, a tweeter in the sail-panel cover inside each door mirror, and rear-door speakers. <span class="tag">M</span> <span class="tag">U</span></li>
+  <li>The front woofer is one piece with its resin bracket. Three screws hold it, going into plastic tapping grommets in the door steel. <span class="tag">M</span> (Pioneer JUST FIT)</li>
+  <li>The tweeter runs in parallel with the woofer on the same channel. Pioneer says to unplug the factory tweeter when you replace the woofer, because the combined impedance drops. <span class="tag">M</span></li>
+  <li>Suzuki uses one speaker hole position across its cars, according to the Japanese baffle maker ES Technical Works. <span class="tag">U</span> Measured from a Vitara ring built on the OEM pegs, that is <b>3 holes at 120° on a Ø154 mm circle, 133.4 mm apart</b>. <span class="tag">I</span> This has not yet been measured on a ZCEDS.</li>
+  <li>Pioneer lists for this car its inner baffles UD-K536 (MDF) and UD-K626 (die-cast), resin kits UD-K115 / UD-K121, and the tweeter mount kit UD-K309 (Swift 2023.12 on). <span class="tag">M</span></li>
+  <li>No door cavity depth has been published for the 2024 Swift. Akaike fits Bewith's L-165RS (69 mm deep) behind the unmodified door card, which implies about <b>83 mm of usable stack</b> from the grille to whatever sits behind the speaker. <span class="tag">U</span> <span class="tag">I</span></li>
+</ul>
+
+<h3 id="speakers">1.2 Speakers considered</h3>
+<p>The constraints: a 165 mm two-way set, a tweeter that fits the sail panel, the factory head unit, a crossover as simple as possible, and no more depth than the roughly 83 mm that Akaike's install implies. "Stack needed" is mounting depth + height in front of the mounting plane + 3 mm clearance at each end. <span class="tag">I</span></p>
+<div class="tbl">
+<table>
+<thead><tr><th>Set</th><th class="num">Depth mm</th><th class="num">Stack needed mm</th><th>Sensitivity (2.83 V)</th><th>Load</th><th>Crossover</th><th>Price seen</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr class="chosen"><td><b>Focal PS 165 FSE</b> (Flax Evo slim, made in France)</td><td class="num">54.5</td><td class="num">72</td><td>91.5 dB rated, 90.4 from T/S</td><td>4 Ω (Re 3.3)</td><td>one small pre-wired box per side, 12 dB/oct at 3 kHz, tweeter 0 / −3 dB</td><td>€280–419</td><td class="pick">Chosen</td></tr>
+<tr><td>Focal PS 165 FE (made in France)</td><td class="num">72.7</td><td class="num">90</td><td>91.5 rated, 91.2 T/S</td><td>4 Ω (Re 3.3)</td><td>same box as FSE</td><td>€202–279</td><td>More bass at normal levels, but needs ~90 mm: not proven in this door</td></tr>
+<tr><td>Focal 165 SF (Slatefiber, 2nd gen)</td><td class="num">70</td><td class="num">86</td><td>91 rated</td><td>Re 2.8 Ω</td><td>two separable boxes, 6/12 dB/oct</td><td>€229</td><td>Deep, two boxes</td></tr>
+<tr><td>Focal ISU 165 (Integration)</td><td class="num">48.4</td><td class="num">–</td><td>93 rated</td><td>Re 2.9 Ω</td><td>capacitor in the tweeter plug only</td><td>€99–110</td><td>Budget factory-fit set, Qts 1.0, weak bass</td></tr>
+<tr><td>Bewith Reference AM Duo165S (Japanese brand)</td><td class="num">69</td><td class="num">≈83, proven by Akaike</td><td>90 dB (woofer)</td><td>not published</td><td>separate X-TR / X-WR2 networks, slopes not published</td><td>¥123,200 list</td><td>The inspiration. No T/S or network data, hard to buy outside Japan</td></tr>
+<tr><td>Eton POW16+ (made in Germany)</td><td class="num">65</td><td class="num">71–81</td><td>94.3 dB</td><td>3 Ω (Re 2.5)</td><td>capacitor in the tweeter cable, woofer unfiltered</td><td>€196–269</td><td>Most output, but 3 Ω on a head unit whose minimum load is unknown</td></tr>
+<tr><td>Audio System R 165 EM Evo2</td><td class="num">66</td><td class="num">–</td><td>91.0 dB measured <span class="tag">T</span></td><td>3 Ω</td><td>6 dB filters in the cables, tweeter 0 / −3 / −6 dB</td><td>≈ €185</td><td>Good test (Car&amp;HiFi 1/2024), 3 Ω</td></tr>
+<tr><td>Audison Prima APK 165P (Elettromedia, Italy; origin not stated)</td><td class="num">75 <span class="tag">R</span></td><td class="num">81</td><td>92.5 dB</td><td>4 Ω (Re 3.1)</td><td>two small modules, 6 dB woofer / 12 dB tweeter at 4 kHz</td><td>€169</td><td>T/S close to the FE in a shallower basket</td></tr>
+<tr><td>Hertz MPK 165.3</td><td class="num">–</td><td class="num">≈79</td><td>92.9 from T/S</td><td>4 Ω</td><td>separate MPCX 2.3 box</td><td>€260–279</td><td>No reason to pick over the Eton</td></tr>
+<tr><td>Boxmore LXE K165 S3.1</td><td class="num">60.5</td><td class="num">≈77</td><td>93.8 dB <span class="tag">R</span></td><td>3 Ω</td><td>12 dB filter on the tweeter only</td><td>€179</td><td>No T/S published</td></tr>
+<tr><td>Boxmore BXE K165 S3.1</td><td class="num">60</td><td class="num">–</td><td>not published</td><td>3 Ω</td><td>6 dB in-line on the woofer, 12 dB tweeter filter</td><td>€279</td><td>Nothing published to justify the price</td></tr>
+<tr><td>KICKER CS (AQUA kit, Japan)</td><td class="num">–</td><td class="num">–</td><td>–</td><td>–</td><td>network with tweeter 0 / +3 / +6 dB; tweeter pre-fitted in the factory panel</td><td>¥55,880 kit</td><td>Plug-and-play kit for ZCEDS/ZDEDS, Japan only</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Also looked at and dropped: Alpine R2-S65C (88 dB), Morel Maximo Ultra 602 MkII (external boxes), BLAM Signature 165 S85 and Gladen Zero Pro 165.2 (price), Audio System HX 165 SQ EM Evo 3 (€310+), German Maestro CS 6508 (discontinued), Pioneer TS-V174S and TS-C1740S (no saving once imported), Hertz Uno K 165 (entry line), Eton PRO16+ (housed crossovers).</p>
+
+<details>
+<summary>Bass in an ideal infinite baffle, from published T/S data</summary>
+<div class="inner">
+<p>Level at 1 m for 2.83 V, from each maker's Thiele/Small figures. <span class="tag">I</span> A door is a leaky baffle and the cabin adds gain at low frequency, so read it as an ordering, not as absolute levels.</p>
+<div class="tbl"><table>
+<thead><tr><th>Set</th><th class="num">Midband</th><th class="num">80 Hz</th><th class="num">63 Hz</th><th class="num">50 Hz</th><th class="num">40 Hz</th></tr></thead>
+<tbody>
+<tr><td>Eton POW16+</td><td class="num">94.3</td><td class="num">90.7</td><td class="num">88.7</td><td class="num">86.2</td><td class="num">83.2</td></tr>
+<tr><td>Audison APK 165P</td><td class="num">92.2</td><td class="num">89.1</td><td class="num">87.4</td><td class="num">85.2</td><td class="num">82.6</td></tr>
+<tr><td>Focal PS 165 FE</td><td class="num">91.2</td><td class="num">88.5</td><td class="num">87.1</td><td class="num">85.1</td><td class="num">82.6</td></tr>
+<tr><td>Audio System R 165 EM Evo2</td><td class="num">93.2</td><td class="num">89.8</td><td class="num">87.7</td><td class="num">85.1</td><td class="num">82.0</td></tr>
+<tr><td>Eton PRO16+</td><td class="num">93.7</td><td class="num">89.7</td><td class="num">87.6</td><td class="num">84.9</td><td class="num">82.0</td></tr>
+<tr><td>Hertz MPK 165.3</td><td class="num">92.9</td><td class="num">89.2</td><td class="num">87.2</td><td class="num">84.6</td><td class="num">81.7</td></tr>
+<tr><td>Audison APK 165</td><td class="num">92.3</td><td class="num">89.3</td><td class="num">87.1</td><td class="num">84.1</td><td class="num">80.8</td></tr>
+<tr class="chosen"><td>Focal PS 165 FSE</td><td class="num">90.4</td><td class="num">88.4</td><td class="num">85.7</td><td class="num">82.3</td><td class="num">78.5</td></tr>
+</tbody></table></div>
+<p>Excursion in the same model: the FSE reaches its 4 mm Xmax at 50 Hz at about 16 W into 4 Ω, the FE at about 7 W. So the FE has 2–3 dB more bass at normal levels, while the FSE stays clean longer near the head unit's full output. <span class="tag">I</span></p>
+</div>
+</details>
+
+<h3 id="pick">1.3 Why the Focal PS 165 FSE</h3>
+<ul>
+  <li><b>Depth.</b> It needs about 72 mm of stack, roughly 11 mm less than the Bewith set that Akaike has shown fits. The FE needs about 90 mm, which nobody has shown for this door. <span class="tag">I</span></li>
+  <li><b>4 Ω.</b> The factory head unit's minimum rated load is unknown, so the 3 Ω German sets (Eton, Audio System) are a risk the FSE avoids.</li>
+  <li><b>Headroom.</b> Its stiff suspension (Qts 0.8, Cms 0.20 mm/N) keeps cone excursion low at high volume (see the bass table above).</li>
+  <li><b>Crossover.</b> One small pre-wired box per side, with a 0 / −3 dB tweeter switch inside. Focal wants it in a dry, ventilated place, so on the cabin side of the door's moisture barrier. <span class="tag">M</span></li>
+  <li><b>Tweeter.</b> The TAM tweeter body is Ø40 mm and sits 8.5 mm behind its flange, which is smaller than the Bewith L-25R (Ø44 × 10.5 mm) that Akaike fits in the sail panel. Focal's "free integrated" mounting (grille removed, spacer ring, behind an existing grille) suits the factory position. <span class="tag">M</span> <span class="tag">I</span></li>
+  <li><b>Availability.</b> Sold by EU dealers with EU warranty and full datasheets. Made in France, according to retailers. <span class="tag">R</span></li>
+</ul>
+<div class="note warn"><b>Focal's own documents disagree</b> in places: FSE magnet neodymium (2020 sheet, manual, website) vs ferrite (2026 catalogue); Re 3.3 Ω vs 2.8 Ω on the same sheet; focal.com gives a "cut-out 165 mm" when the basket is Ø143.6. Check the paper sheet in the box.</div>
+<p><b>If your door has ≥ 90 mm</b>, the FE is the better-bass choice with the same adapter. <b>If you know your head unit is happy with 3 Ω</b>, the Eton POW16+ gives the most output.</p>
+
+<h3 id="adapter">1.4 Mounting: adapter ring</h3>
+<p>The Focal frame (flange Ø165, 4 slots 3.8 mm wide on Ø155.5, basket Ø143.6) is shared by the FSE, FE and 165 SF, so one adapter serves all three and can be made before the final choice. <span class="tag">M</span></p>
+<div class="figrow">
+  <figure>
+    <img class="diagram" src="assets/adapter-pattern.svg" width="440" height="418" alt="Adapter hole pattern: door holes D1 to D3 at 120 degrees on 154 mm, Focal holes F1 to F4 at 90 degrees on 155.5 mm, 45 degrees from D1" loading="lazy">
+    <figcaption>Hole pattern, viewed from the speaker side. Door holes in orange, Focal holes in blue.</figcaption>
+  </figure>
+  <div>
+    <h4>Requirements</h4>
+    <ul>
+      <li>Bore ≥ 144.5 mm for the Ø143.6 basket.</li>
+      <li>Four Focal fixings on Ø155.5 at 90°. The slots are 3.8 mm wide, so M3 or Ø3.5 screws (not M4/M5).</li>
+      <li>Flat seat ≥ Ø165 with a gasket.</li>
+      <li>Door side: three fixings at 120° on Ø154, heads recessed below the seat.</li>
+      <li>Focal holes clocked 45° from a door hole. The nearest pair is then 15° apart, about 20 mm. <span class="tag">I</span></li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Hole</th><th class="num">Angle</th><th class="num">x mm</th><th class="num">y mm</th></tr></thead>
+      <tbody>
+        <tr><td>D1 door</td><td class="num">0°</td><td class="num">0.00</td><td class="num">77.00</td></tr>
+        <tr><td>D2 door</td><td class="num">120°</td><td class="num">66.68</td><td class="num">−38.50</td></tr>
+        <tr><td>D3 door</td><td class="num">240°</td><td class="num">−66.68</td><td class="num">−38.50</td></tr>
+        <tr><td>F1 Focal</td><td class="num">45°</td><td class="num">54.98</td><td class="num">54.98</td></tr>
+        <tr><td>F2 Focal</td><td class="num">135°</td><td class="num">54.98</td><td class="num">−54.98</td></tr>
+        <tr><td>F3 Focal</td><td class="num">225°</td><td class="num">−54.98</td><td class="num">−54.98</td></tr>
+        <tr><td>F4 Focal</td><td class="num">315°</td><td class="num">−54.98</td><td class="num">54.98</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Origin at the ring centre, angles clockwise from D1.</p>
+  </div>
+</div>
+
+<h4>Ring height</h4>
+<p>The height h sets where the speaker sits. It must satisfy: speaker depth − B + 3 ≤ h ≤ A − front height − 3 (A and B are measured in <a href="#measure">1.5</a>). <span class="tag">I</span></p>
+<div class="tbl"><table>
+<thead><tr><th class="num">h mm</th><th class="num">FSE behind the steel</th><th class="num">FSE / FE front stack</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="num">12</td><td class="num">42.5</td><td class="num">23.2</td><td></td></tr>
+<tr><td class="num">16</td><td class="num">38.5</td><td class="num">27.2</td><td>UTTERG NCDQ-1 ring</td></tr>
+<tr class="chosen"><td class="num">20</td><td class="num">34.5</td><td class="num">31.2</td><td>Vitara ring; our prototype default</td></tr>
+<tr><td class="num">23.5</td><td class="num">31.0</td><td class="num">34.7</td><td>previous-gen ZC33S OEM standoff</td></tr>
+</tbody></table></div>
+<p class="muted">For reference, the previous-generation ZC33S factory speaker sits 32.5 mm behind the steel and its flange plus sponge reach 31.5 mm in front (owner measurement, not confirmed for the ZCEDS). <span class="tag">U</span></p>
+
+<h4>Ring options</h4>
+<ol>
+  <li><b>UTTERG NCDQ-1</b> (Amazon.co.jp, about €6): resin "Suzuki" spacer, Ø161 / Ø144, screw spacing 155.5, 16 mm high. <span class="tag">R</span> The listing photo's proportions don't match the listed bore, so check the bore, hole count and angles before relying on it.</li>
+  <li><b><a href="https://www.thingiverse.com/thing:6607869">Thingiverse 6607869</a></b>, "Suzuki Vitara Speaker Ring Adapter" by zarkov1994 (CC BY-SA): built on the OEM pegs and screws. Ø167 / Ø146, 20 mm, door holes 3 × 120° on Ø154. Its eight speaker holes sit on Ø158, which doesn't match Focal's Ø155.5.</li>
+  <li><b>Pioneer UD-K536 / UD-K626</b>: listed for the car, but they use M5 hardware, which is too big for Focal's 3.8 mm slots, and their dimensions aren't published.</li>
+  <li><b>Our prototype v0</b> (<a href="#downloads">download</a>): parametric OpenSCAD source + STL. Ø168 / Ø146.4 × 20 mm. The door side copies the Vitara ring's OEM-peg pockets (6.5 mm square to 10 mm, Ø4.5 hole, Ø9 counterbore). Focal holes are Ø4 for M3 heat-set inserts. At h = 20 the FSE's front sits about where the previous-generation factory speaker's front sat.</li>
+</ol>
+<div class="note warn"><b>Prototype v0 has not been test-fitted.</b> Before printing, check that the three door holes are 133.4 mm apart (centre to centre). Print it in PETG or ASA (not PLA: doors get hot), with 4+ perimeters and 100 % infill around the holes. Fit a 3 mm closed-cell gasket on both faces.</div>
+
+<div class="viewer" id="viewer-adapter">
+  <p><b>3D: speaker adapter v0</b> <span class="muted">(70 kB)</span></p>
+  <button class="btn" type="button" data-src="assets/adapter-v0-h20.glb" data-alt="Speaker adapter ring prototype v0 for the Suzuki Swift 2024 front door and Focal PS 165 FSE">Show 3D model</button>
+</div>
+
+<h3 id="measure">1.5 Measure before you buy (door card off)</h3>
+<ul>
+  <li><b>A</b>: from the steel mounting face to the inner face of the door-card grille. Put a ball of plasticine on the OEM flange, refit the card, remove it and measure.</li>
+  <li><b>B</b>: from the steel mounting face to the nearest obstruction straight behind the cut-out, with the glass fully down and fully up.</li>
+  <li><b>C</b>: centre-to-centre distances between the three screw holes (133.4 mm each if the Vitara pattern holds; circle diameter = c × 1.1547), the cut-out diameter, and the OEM flange diameter and standoff.</li>
+  <li><b>D</b>: OEM tweeter body Ø, flange Ø and depth, and the spacing of its fixing bosses in the sail panel.</li>
+</ul>
+
+<h3 id="doors">1.6 Front-door damping</h3>
+<p>AQUA, a shop in Matsumoto (Nagano, Japan), sells a <a href="https://aqua-alarm.com/?pid=180952113">pre-cut front-door damping kit for the ZCEDS/ZDEDS</a> (¥38,500). It contains 24 inner-panel pieces, 8 outer-panel pieces, 4 impact-beam pieces, speaker absorbers and 22 clip pads, about 4.2 kg in total. They also sell a <a href="https://aqua-alarm.com/?pid=180951117">KICKER speaker kit</a> for the same doors. Their video shows the whole install; the door damping runs from <a href="https://www.youtube.com/watch?v=VjIGTGmTsrM&amp;t=2402s">40:02 to 57:14</a>. <span class="tag">R</span></p>
+<figure id="aqua-video">
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/VjIGTGmTsrM?start=2402" title="AQUA channel: 新型スイフト speaker kit and door damping install (Swift ZCEDS)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <figcaption>AQUA channel, 【新型スイフト】手軽に高音質♫カンタン取付けスピーカーキット発売！ Starts at the door-damping part (40:02).</figcaption>
+</figure>
+
+<p><b>Our templates</b> (PDF, 19 pages, v5) trace AQUA's inner-panel pieces from their kit and door photos and the video. We replaced their four Ø110 discs with larger outer-skin tiles, and their speaker square plus foam pad with one 155 × 155 mm square of the same mat. They are nested for three 800 × 450 mm sheets covering both doors, which also fits Dynamat Xtreme 81 × 45 cm or 4ever Silent 80 × 46 cm sheets.</p>
+<div class="tbl"><table>
+<thead><tr><th>Sheet</th><th>Pieces</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Right door inner panel R1–R11 + 2 OL tiles</td></tr>
+<tr><td>2</td><td>Left door inner panel (mirror) + 2 OL tiles</td></tr>
+<tr><td>3</td><td>Outer skin, both doors: OR × 4, OF × 4, SB × 2 (155 × 155), beam strips × 4</td></tr>
+</tbody></table></div>
+<p class="muted">Areas per door: inner panel 0.240 m², outer skin 0.166 m². Both doors 0.812 m².</p>
+
+<details>
+<summary>Accuracy, and what to check before you cut</summary>
+<div class="inner">
+<ul>
+  <li>Piece outlines match AQUA's flat-lay photo to IoU 0.92–0.98 (mean edge deviation 1.1–2.4 mm) and their door photo to IoU 0.87–0.97. <span class="tag">I</span></li>
+  <li>Absolute scale comes from one photo and is good to about −5 % / +3 %. <b>Test-fit the paper on the bare panel first</b>, starting with R8.</li>
+  <li>AQUA's car is a right-hand-drive Japanese ZCEDS. The left-hand-drive door pressing has not been checked.</li>
+  <li>Templates are drawn for the <b>right</b> door seen from the cabin, foil side up. For the left door, turn the paper over.</li>
+  <li>Overview pages (p. 1–3) are schematics traced from an angled photo and are not to scale. Template pages print 1:1; check the 100 mm bar.</li>
+  <li>Thick material (4.5 mm) above the impact beam may touch the glass: lower the window fully and check before sticking OR1 and OF2. Dynamat Xtreme at 1.7 mm is thinner than AQUA's 2.1 mm material.</li>
+  <li>The beam's course between the openings was only partly visible in the video; confirm it with a torch.</li>
+</ul>
+</div>
+</details>
+
+<h4>Install order (AQUA's)</h4>
+<ol>
+  <li>Remove the waterproof sheet and its butyl; degrease.</li>
+  <li>Beam strips, outer-skin pieces and the speaker square (SB) on the outer skin; roll.</li>
+  <li>Inner panel R2, R1, R11, R3, R4 … R10; roll.</li>
+  <li>Clip-hole rings, edge strips, speaker foam.</li>
+</ol>
+<p>Their notes: sleeve any rod or cable that crosses a covered hole, keep drain holes open, warm the panel below 10 °C, and test window, lock and handle before refitting the trim.</p>
+<details>
+<summary>Foam and gaskets per door</summary>
+<div class="inner">
+<ul>
+  <li>11 clip rings Ø24 / Ø8 × 3 mm on the trim-clip holes.</li>
+  <li>About 1 m of 15 × 5 mm foam strip in 8 pieces where the door card touches the inner panel.</li>
+  <li>A wave-profile sponge collar round the speaker, wave side to the door card. AQUA lists audio-technica AT-AQ442, now discontinued; 25 mm strips of self-adhesive egg-crate foam work as a substitute. The card isn't parallel to the speaker, so the collar must cover the largest gap and compress where it is closer.</li>
+  <li>Two 3 mm closed-cell gaskets: speaker flange to adapter (Ø165 / Ø145) and adapter to door steel. Add their compressed thickness to the stack.</li>
+</ul>
+</div>
+</details>
+
+<h3 id="wiring">1.7 Wiring notes</h3>
+<ul>
+  <li>Don't plug an aftermarket tweeter into the factory tweeter connector: it carries the full-range signal. Feed the tweeter from the crossover's tweeter output. <span class="tag">M</span></li>
+  <li>Whether Suzuki's series capacitor for the factory tweeter sits on the tweeter or in the harness is not yet verified for the ZCEDS.</li>
+  <li>Akaike's and AQUA's kits both use plug-in connectors, so the factory wiring can stay uncut.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 2. TRUNK -->
+<section id="trunk">
+<h2>2. Spare-wheel well damping with Dynamat Xtreme</h2>
+<div class="summary">
+  <p>The boot of the 2024 Swift has an empty spare-wheel well under the floor board. We scanned it with an iPhone LiDAR (Scaniverse), measured it and unfolded its curved walls into flat pieces. The result is a <b>15-piece cut plan on four 81 × 45 cm Dynamat Xtreme sheets</b>, printed 1:1 on A4, with Ø70 mm holes left open over the three drain plugs and the centre boss.</p>
+</div>
+
+<h3 id="dynamat">2.1 Why Dynamat Xtreme: thin is the point</h3>
+<p>A damping mat (constrained-layer damper) stops sheet metal from ringing by turning bending vibration into heat. A thin, stiff foil over a viscoelastic butyl layer does the work, so more thickness mainly adds weight and height.</p>
+<div class="tbl"><table>
+<thead><tr><th>Dynamat Xtreme, maker's datasheet</th><th></th></tr></thead>
+<tbody>
+<tr><td>Construction</td><td>butyl core, 4 mil (0.1 mm) aluminium constraining layer, release liner</td></tr>
+<tr><td>Thickness / mass</td><td>1.7 mm · 2.20 kg/m²</td></tr>
+<tr><td>Loss factor, ASTM E756 at 200 Hz</td><td>0.081 at −10 °C · 0.240 at 0 °C · 0.257 at 10 °C · <b>0.417 at 20 °C</b> · 0.259 at 30 °C (1 mm bare steel: about 0.001)</td></tr>
+<tr><td>Peel strength</td><td>74.8 N/cm (42.6 lb/in) on cold steel</td></tr>
+<tr><td>Temperature</td><td>works best −10 to +60 °C; withstands −54 to +149 °C</td></tr>
+<tr><td>Other</td><td>resistant to water and mineral oils; meets FMVSS 302 (flammability)</td></tr>
+<tr><td>Sheet</td><td>18 × 32 in (457 × 813 mm)</td></tr>
+</tbody></table></div>
+
+<div class="figrow">
+<div>
+<h4>Pros</h4>
+<ul>
+  <li><b>Thin (1.7 mm):</b> the boot floor board still sits flat, and in a door it keeps the factory clearance to the glass and the door card.</li>
+  <li><b>Light (2.2 kg/m²):</b> a 2 mm Silent Coat mat is about 3 kg/m² (seller figure), so Dynamat damps the same panel with less weight.</li>
+  <li><b>Published numbers:</b> a loss-factor curve and a peel strength. Most budget mats publish neither (we found none for Silent Coat or 4ever Silent).</li>
+  <li><b>Butyl, not bitumen.</b> Bitumen-based mats, common at the cheap end, can soften and smell in a hot car; check that the datasheet says butyl.</li>
+  <li>Cuts with scissors and follows the well's curved walls without lifting.</li>
+</ul>
+</div>
+<div>
+<h4>Cons</h4>
+<ul>
+  <li><b>Price:</b> €32.50 per 81 × 45 cm sheet at a Dutch shop (≈ €89/m²); the well takes four sheets.</li>
+  <li><b>Cold:</b> at 0 °C it gives about 60 % of its 20 °C damping, and at −10 °C about a fifth. All butyl mats lose damping in the cold; Dynamat is simply the one that publishes the curve.</li>
+  <li>The 0.1 mm foil dents and tears. Roll it firmly from the middle outwards and don't crease it.</li>
+  <li>It damps panel resonance only. It is not a barrier or absorber: airborne tyre roar needs a decoupled mass layer with near-complete coverage.</li>
+  <li>Fit it warm. Dynamat says neither mat nor panel should be below room temperature; degrease first.</li>
+</ul>
+</div>
+</div>
+<p><b>Why not a cheaper mat?</b> Cheap mats are usually thicker and heavier for the same damping job and rarely publish any data. Under a floor board, and in doors with glass behind, thin matters more than cheap, and on a few square metres the saving is small.</p>
+
+<h3 id="scan">2.2 The 3D scan</h3>
+<p>Scaniverse LiDAR scan of the boot (GLB), processed in Python: cross-sections for the measurements, curved wall strips flattened with as-rigid-as-possible parameterisation (libigl), then the pieces nested onto the sheets. <span class="tag">I</span></p>
+<div class="tbl"><table>
+<thead><tr><th>Measured on the scan</th><th></th></tr></thead>
+<tbody>
+<tr><td>Well width at mid-height</td><td>≈ 667 mm</td></tr>
+<tr><td>Rear wall to front wall</td><td>≈ 665 mm</td></tr>
+<tr><td>Depth</td><td>≈ 110–150 mm</td></tr>
+<tr><td>Side drain plugs</td><td>≈ 450 mm apart (centre to centre); plugs Ø65–67 mm</td></tr>
+<tr><td>Drain plugs</td><td>3 (left, right, rear)</td></tr>
+<tr><td>Centre boss (spare-wheel hold-down)</td><td>dome + collar Ø40 mm</td></tr>
+<tr><td>Wall radius to flat floor</td><td>flat floor starts ≈ 13 mm past the end of the radius (median)</td></tr>
+</tbody></table></div>
+<div class="viewer" id="viewer-scan">
+  <p><b>3D: trunk / spare-wheel well scan</b></p>
+  <p class="pending">Scan file upload pending. It will appear here and under <a href="#downloads">Downloads</a>.</p>
+</div>
+
+<h3 id="cutplan">2.3 The cut plan (v15, all Dynamat Xtreme)</h3>
+<div class="tbl"><table>
+<thead><tr><th>Sheet (810 × 450, foil side up)</th><th>Pieces</th><th class="num">Used</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>W3, W1a, W2a (walls) · S1b, S2a, S3b, S3a (shelves)</td><td class="num">84 %</td></tr>
+<tr><td>2</td><td>W4, W1b, W2b (walls) · S1a, S2b (shelves)</td><td class="num">78 %</td></tr>
+<tr><td>3</td><td>floor FC and FL, 10 mm apart</td><td class="num">–</td></tr>
+<tr><td>4</td><td>floor FR · spare strip 810 × 228 mm kept for later</td><td class="num">–</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Walls</b> in a ring with 10 mm laps at all six joints. They run 25 mm past the end of the radius onto the floor, under the floor strips, and fold 15 mm over the rim (W4: 10 mm).</li>
+  <li><b>Floor</b>: three strips, FL / FC / FR, 220 mm wide and 635 / 681 / 640 mm long, butt-jointed at straight seams. Their outline runs about 1 cm up the bottom curve.</li>
+  <li><b>Shelves</b> (the flat areas around the well): S1a/S1b, S2a/S2b, S3a/S3b with 8–10 mm laps. Labels on the templates say which edge goes on top.</li>
+  <li><b>Holes</b>: Ø70 over all three drain plugs and the centre boss, so the plugs stay serviceable and a spare-wheel hold-down still works. At least 46 mm of material remains around each hole.</li>
+  <li>Pieces total about 0.94 m² of the 1.46 m² bought. Pieces are ≥ 3.7 mm apart and ≥ 2 mm from the sheet edges.</li>
+  <li><b>Not covered</b>: anything forward of the front limit line, the plugs and the boss, and the rear sill under the trim. Metal under the carpet lip wasn't visible in the scan, so trim S3a/S3b and the top of W4 to fit.</li>
+</ul>
+<h4>Install order</h4>
+<ol>
+  <li>Walls in a ring: W2a, W2b, W3, W4, W1a, W1b (folds onto the rim).</li>
+  <li>Floor FC first (holes over the boss and the rear plug), then FL and FR butted to it.</li>
+  <li>Shelves S1a, S1b, S2a, S2b, S3a, S3b, from the rim outwards over the folds.</li>
+</ol>
+
+<h3 id="print">2.4 Printing the templates</h3>
+<ul>
+  <li>The PDF has 36 pages: an overview, 2 sheet-plan pages and 33 A4 tiles at 1:1 (empty tiles aren't printed).</li>
+  <li>Print at <b>100 % / actual size</b>, not "fit to page". Check the 100 mm scale bar on a tile with a ruler.</li>
+  <li>Join the tiles on their registration marks, cut the paper and trace onto the mat. Plans are drawn <b>foil side up</b>; if you trace on the release liner, turn the paper over.</li>
+  <li>The material is flexible: small gaps can be patched from the spare strip.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 3. SPARE WHEEL -->
+<section id="spare">
+<h2>3. Spare wheel: problem and candidate solution</h2>
+<div class="summary">
+  <p><b>Problem:</b> the 2024+ Swift comes with a tyre repair kit at best, not a spare. Suzuki doesn't sell a spare-wheel kit for this generation, though the well and its centre hold-down boss are there.</p>
+  <p><b>Candidate:</b> a Suzuki <b>T125/70 R16</b> space saver (4 × 100). Its size and fit in this well are <b>still to be confirmed</b>; this section will be updated when the right wheel is found.</p>
+</div>
+
+<h3>3.1 What the car comes with</h3>
+<ul>
+  <li>Suzuki's EU accessory catalogue for this Swift (994AC-70T01-EUR, December 2023) lists no spare-wheel kit. The previous Swift (2017–2023) had official 2WD and 4WD spare kits with a fixation kit, jack and bracket. <span class="tag">M</span></li>
+  <li>Australia: only a tyre-inflation kit is provided, and a spare costs extra. <span class="tag">T</span> (CarsGuide)</li>
+  <li>UK: one 2025 car was delivered with no repair kit at all, and the dealer handed over an aftermarket kit. <span class="tag">U</span> (Honest John)</li>
+</ul>
+
+<h3>3.2 What Suzuki does sell (EU catalogue)</h3>
+<div class="tbl"><table>
+<thead><tr><th>Part</th><th>Number</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Jack</td><td>89913-53RV2-000</td><td>only together with the jack bracket set</td></tr>
+<tr><td>Jack bracket set</td><td>99157-53R21-000</td><td>holds the jack in the boot</td></tr>
+<tr><td>Jack handle</td><td>89931-64P00-000</td><td></td></tr>
+<tr><td>Wheel wrench</td><td>89961-82M00-000</td><td></td></tr>
+<tr><td>Compressor</td><td>43312-62R11-000</td><td>sold separately</td></tr>
+<tr><td>Tyre sealant</td><td>43311-62R11-000</td><td>sold separately</td></tr>
+</tbody></table></div>
+
+<h3>3.3 Candidate: T125/70 R16 space saver</h3>
+<ul>
+  <li><b>Hub fit:</b> 4 × 100 studs with M12 × 1.25 nuts. A Febi wheel stud (199147) is listed for both this Swift (ZCEDS, AOL312) and the Ignis III, so they share studs. <span class="tag">R</span> The 54.1 mm centre bore is previous-generation data and needs confirming.</li>
+  <li><b>Size:</b> a 125/70 R16 is about 581 mm across, against 621 mm for a 195/55 R16 and 610 mm for the placard 185/55 R16, about 5–6 % smaller, which is normal for a space saver. Speed limit usually 80 km/h; check the sidewall for pressure (often 4.2 bar). <span class="tag">I</span></li>
+  <li><b>Fit in the well:</b> about 665 × 667 mm in plan, so the diameter fits. With 110–150 mm depth against a 125 mm tyre section, whether the floor board still closes flat is <b>not confirmed</b>. Test before buying. <span class="tag">I</span></li>
+  <li><b>A 16-inch spare</b> is the safe choice for clearing the front brakes on 16-inch cars. <span class="tag">I</span> A 15-inch one (the older Swift's 135/70 R15) has not been checked.</li>
+  <li><b>Hold-down:</b> a long bolt through the wheel's centre hole into the threaded centre boss, with a 70–80 mm clamp or cone over the bore. Suzuki's own screw holder 75450-68L00 is reported to be too short for a space saver. The thread size for the EU car is <b>not verified</b>: one Indian listing says M16 × 2. Measure it.</li>
+  <li><b>Jack:</b> the OEM jack and bracket above, or a scissor jack of at least 1 t with a slotted head for the sill seam, strapped into the wheel's dish. Lay the spare face down so the dish faces up.</li>
+  <li>The Ø70 hole in the well damping (section 2) keeps the centre boss free for the hold-down.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 4. NOTES -->
+<section id="notes">
+<h2>4. Related notes: floor noise and underbody</h2>
+<ul>
+  <li>The ADAC test of the 2024 Swift 1.2 Dualjet Hybrid Comfort+ lists a high cabin noise level among its weaknesses. <span class="tag">T</span></li>
+  <li>An underbody coating does little for floor noise beyond the wheel arches, where it cuts stone and spray noise. Floor drone calls for damping mats inside, and tyre roar for a barrier layer with near-complete coverage. <span class="tag">I</span></li>
+  <li>If you plan cavity wax (e.g. Tectyl ML), <b>damp the doors first</b>. Its safety data sheet lists C9–C11 hydrocarbon solvent, which softens butyl, and butyl won't stick to waxed metal. <span class="tag">I</span></li>
+  <li>Previous generation: a Vi Bilägare rust test of the 2017 Swift scored 2/5 (no cavity wax in doors or tailgate, patchy wax in the sills). AUTO BILD's 100,000 km test of the Swift Sport found rust starting in the rear longitudinal members. No such test yet for the 2024 generation.</li>
+  <li>The mild-hybrid's 12 V lithium-ion pack sits under a front seat: the driver's seat on left-hand-drive cars, the passenger seat on right-hand-drive ones. Keep it and its air path clear when damping the floor. Disconnect the 12 V negative before unplugging seat connectors (airbags, pretensioners).</li>
+</ul>
+</section>
+
+<!-- ============================================================ 5. MODEL CODES -->
+<section id="model">
+<h2>5. Which Swift is this? Names and codes by market</h2>
+<p>This page covers the Swift launched in December 2023, sold in Europe and Australia from 2024. Generation numbers differ by who is counting: 4th since the global Swift of 2004 (Wikipedia), 5th in Japan (5代目, since 2000), 6th since 1983 (CarsGuide), and 7th in Suzuki Germany's and ADAC's count, which includes the Cultus-based Swifts.</p>
+<div class="tbl"><table>
+<thead><tr><th>Market</th><th>Name</th><th>Codes</th></tr></thead>
+<tbody>
+<tr><td>Japan</td><td>スイフト (5代目). On sale 13 Dec 2023 (CVT), 17 Jan 2024 (5MT). Built at Sagara (Makinohara).</td><td><b>5AA-ZCEDS</b> HYBRID MX / MZ, 2WD (CVT; MX also 5MT)<br><b>5AA-ZDEDS</b> HYBRID MX / MZ, 4WD<br><b>5BA-ZCDDS</b> XG, 2WD<br><b>5BA-ZDDDS</b> XG, 4WD</td></tr>
+<tr><td>Europe</td><td>Suzuki Swift 1.2 Dualjet Hybrid (12 V SHVS mild hybrid, 61 kW), 5MT or CVT, ALLGRIP AUTO 4×4. German launch April 2024; trims there are Club, Comfort and Comfort+.</td><td>Series <b>UZ</b> (ADAC: Suzuki's internal series code)<br>Parts catalogues: <b>SWIFT VI (ZC, ZD)</b>, 1.2 VVT Hybrid (<b>ZCEDS, AOL312</b>)<br>Rescue sheet ID <b>AOL312</b><br>VIN on Japan-built cars: <b>JSA ZCEDS</b>…</td></tr>
+<tr><td>Australia</td><td>Swift Hybrid: Hybrid (5MT), Hybrid CVT, Hybrid Plus, Hybrid GLX. Launched 14 June 2024; every version is a 12 V mild hybrid.</td><td>Series <b>UZ</b> (carsales listings)</td></tr>
+<tr><td>India (related)</td><td>Maruti Suzuki Swift (from May 2024), built at Manesar.</td><td>Market-specific; check part fit before reusing anything here.</td></tr>
+<tr><td>Engine</td><td>Z12E 1.2-litre three-cylinder (Dualjet), mild hybrid in EU/AU.</td><td>Z12E</td></tr>
+</tbody></table></div>
+<p class="muted"><b>Not this car:</b> the 2017–2023 Swift (e.g. ZC83S, ZC13S, Swift Sport ZC33S; "SWIFT V (AZ)" in parts catalogues, "AZ" in Australia). Its doors, boot and parts differ, although some findings here (the Suzuki speaker-hole pattern, for one) are shared across Suzukis.</p>
+</section>
+
+<!-- ============================================================ 6. DOWNLOADS -->
+<section id="downloads">
+<h2>6. Downloads</h2>
+<p>Free to use. Print templates at 100 %.</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What</th><th>Format</th><th></th></tr></thead>
+<tbody>
+<tr id="dl-well"><td>Spare-wheel well cut templates v15</td><td>4 Dynamat Xtreme sheets, 15 pieces, 36 pages (overview, sheet plans, 33 A4 tiles 1:1)</td><td>PDF</td><td class="pending">upload pending</td></tr>
+<tr id="dl-doors"><td>Front-door damping templates v5</td><td>both front doors, 3 sheets, 19 pages (overviews, sheet plans, 1:1 templates)</td><td>PDF</td><td class="pending">upload pending</td></tr>
+<tr id="dl-scan"><td>Trunk / spare-wheel well 3D scan</td><td>Scaniverse LiDAR scan the templates were made from</td><td>GLB</td><td class="pending">upload pending</td></tr>
+<tr><td>Speaker adapter v0, h = 20 mm</td><td>Focal PS 165 FSE / FE / 165 SF on the Suzuki 3-hole door pattern. Not test-fitted.</td><td>STL</td><td class="dl"><a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl" download>Download</a></td></tr>
+<tr><td>Speaker adapter v0, source</td><td>parametric (height, bore, insert size)</td><td>OpenSCAD</td><td class="dl"><a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-v0.scad" download>Download</a></td></tr>
+<tr><td>Adapter hole pattern</td><td>the diagram in section 1.4</td><td>SVG</td><td class="dl"><a class="btn" href="assets/adapter-pattern.svg" download>Download</a></td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 7. SOURCES -->
+<section id="sources">
+<h2>7. Sources and credits</h2>
+<h4>Inspiration</h4>
+<ul>
+  <li>Akaike CCS (Japan), Bewith install in a Swift ZCEDS: <a href="https://akaike-ccs.com/swiftzcedsspeaker/">akaike-ccs.com/swiftzcedsspeaker</a></li>
+  <li>AQUA (Matsumoto, Japan): <a href="https://aqua-alarm.com/?pid=180952113">pre-cut front-door damping kit for ZCEDS/ZDEDS</a> · <a href="https://aqua-alarm.com/?pid=180951117">KICKER speaker kit</a> · <a href="https://www.youtube.com/watch?v=VjIGTGmTsrM">install video (AQUA channel)</a></li>
+</ul>
+<h4>Car and model codes</h4>
+<ul>
+  <li>Global Suzuki, all-new Swift, 6 Dec 2023: <a href="https://www.globalsuzuki.com/globalnews/2023/1206.html">globalsuzuki.com</a></li>
+  <li>Japanese grades and 型式: <a href="https://www.goo-net.com/catalog/SUZUKI/SWIFT/">goo-net catalogue</a>, <a href="https://car.motor-fan.jp/catalog/SUZUKI/10552013">Motor-Fan catalogue</a></li>
+  <li>Suzuki Germany press release, seventh generation: <a href="https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_348/widget_1486/de/Suzuki_Premiere_Swift_7.Generation.original.pdf">presse.suzuki.de (PDF)</a></li>
+  <li>ADAC model data and test, Swift (UZ) from 04/24: <a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/swift/7generation/333675/">adac.de</a></li>
+  <li>Suzuki rescue sheet AOL312: <a href="https://auto.suzuki.de/offentliche-bilder/dateien/rettungskarten/rettungskarte_suzuki-swift-1_2-dualjet_ab-2024.pdf">auto.suzuki.de (PDF)</a></li>
+  <li>Australia: <a href="https://www.carsales.com.au/research/suzuki/swift/2024/hybrid/">carsales (series UZ)</a>, <a href="https://carexpert.com.au/car-news/2024-suzuki-swift-hybrid-price-and-specs">CarExpert pricing</a>, <a href="https://www.carsguide.com.au/car-reviews/suzuki-swift-hybrid-93673">CarsGuide review</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Suzuki_Swift">Wikipedia: Suzuki Swift</a></li>
+</ul>
+<h4>Speakers and door</h4>
+<ul>
+  <li>Pioneer JUST FIT, Swift R5/12 on, front speakers: <a href="https://justfit.carrozzeria.pioneer/detailspkf/SZ0002000_202312-999999">justfit.carrozzeria.pioneer</a>; inner baffles <a href="https://shop.pioneer.jp/products/ud-k536">UD-K536</a>, <a href="https://shop.pioneer.jp/products/ud-k626">UD-K626</a></li>
+  <li>Focal technical sheets: <a href="https://dam.focal-naim.com/m/3e1fa211759399fe/original/FT_PS165FE-pdf.pdf">PS 165 FE</a>, <a href="https://dam.focal-naim.com/m/3c8ce612118a3c18/original/FT_165_SF.pdf">165 SF</a>, <a href="https://dam.focal-naim.com/m/1c2b37f6175dc448/original/FT_universal_ISU165-pdf.pdf">ISU 165</a>; PS 165 FSE sheet and Flax Evo manual (paper copies)</li>
+  <li>Bewith Reference AM: <a href="https://www.bewith.jp/ja/products/speaker/reference_am.php">bewith.jp</a></li>
+  <li><a href="https://eton-audio.com/pow-16plus.html">Eton POW16+</a> · <a href="https://www.audio-system.de/wp-content/uploads/2024/01/068_AS-Kompo_CH124.pdf">Car&amp;HiFi 1/2024 test (Audio System)</a> · <a href="https://noortehnik.ee/wp-content/uploads/2023/02/Audison-Prima-APK-165P-infoleht.pdf">Audison APK 165P sheet</a> · <a href="https://carsounds.nl/producten/caraudio/speakers/165-cm-o/boxmore-lxe-k165-s3-1/">Boxmore LXE</a></li>
+  <li>Suzuki hole pattern and baffles: <a href="http://es-technicalworks.com/b-suzuki/sb.html">ES Technical Works</a>, <a href="https://www.thingiverse.com/thing:6607869">Thingiverse 6607869 (zarkov1994, CC BY-SA)</a>, <a href="https://minkara.carview.co.jp/userid/2649267/car/3760175/8336751/note.aspx">Minkara ZC33S measurements</a></li>
+</ul>
+<h4>Damping material</h4>
+<ul>
+  <li>Dynamat Xtreme datasheet: <a href="https://cdn.shopify.com/s/files/1/0551/9651/6552/files/DYNAMAT_DYN10420_DATASHEET.pdf">DYN10420 (PDF)</a></li>
+</ul>
+<h4>Spare wheel</h4>
+<ul>
+  <li>Suzuki Swift (2024) accessories catalogue 994AC-70T01-EUR: <a href="https://suzuki.bg/data/files/Swift-Accessories.pdf">PDF</a>; previous-generation catalogue with spare kits: <a href="https://auto.suzuki.gr/accessoriespdf/ACCESSORIES_SWIFT_2020.pdf">PDF</a></li>
+  <li><a href="https://honestjohn.co.uk/askhj/answer/222915/why-does-our-new-car-not-come-with-an-emergency-tyre-repair-kit-">Honest John: 2025 Swift without repair kit</a></li>
+</ul>
+<h4>Underbody</h4>
+<ul>
+  <li><a href="https://www.vibilagare.se/test/rost/rosttest-suzuki-swift-2017">Vi Bilägare rust test, Swift 2017</a> · <a href="https://www.autobild.de/artikel/suzuki-swift-sport-dauertest-20620085.html">AUTO BILD Dauertest, Swift Sport</a></li>
+</ul>
+</section>
+
+<p class="top"><a href="#">Back to top</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Maintained by <a href="https://github.com/mascza">mascza</a>. Corrections and measurements from other owners are welcome: <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue</a>.</p>
+    <p>Text, scan and spare-well templates: CC BY 4.0. Speaker adapter files: CC BY-SA 4.0 (door-side geometry after zarkov1994's Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use, so please credit AQUA, or buy their kit if you are in Japan.</p>
+    <p>Not affiliated with Suzuki, Focal, Dynamat, AQUA, Akaike or any shop named here. DIY at your own risk: disconnect the 12 V battery before working near airbags, seat connectors or speaker wiring.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.viewer button[data-src]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var box = btn.parentElement;
+    if (!customElements.get('model-viewer')) {
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
+      document.head.appendChild(s);
+    }
+    var mv = document.createElement('model-viewer');
+    mv.setAttribute('src', btn.getAttribute('data-src'));
+    mv.setAttribute('alt', btn.getAttribute('data-alt') || '3D model');
+    mv.setAttribute('camera-controls', '');
+    mv.setAttribute('touch-action', 'pan-y');
+    mv.setAttribute('shadow-intensity', '0.6');
+    mv.setAttribute('exposure', '1.1');
+    box.replaceChild(mv, btn);
+  });
+});
+</script>
+</body>
+</html>

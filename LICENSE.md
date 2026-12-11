@@ -1,0 +1,7 @@
+# Licence
+
+- Text of this site, the trunk scan and the spare-wheel-well templates: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- Speaker adapter files (`files/*speaker-adapter*`): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ . The door-side geometry follows "Suzuki Vitara Speaker Ring Adapter" by zarkov1994 (Thingiverse 6607869, CC BY-SA).
+- Front-door damping templates: traced from AQUA's (aqua-alarm.com) pre-cut kit for the Swift ZCEDS/ZDEDS; shared for personal DIY use with credit to AQUA.
+
+Product names and trademarks belong to their owners. No affiliation with Suzuki, Focal, Dynamat, AQUA, Akaike or any shop named.

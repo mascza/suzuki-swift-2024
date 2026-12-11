@@ -1,0 +1,29 @@
+# Suzuki Swift 2024+ DIY knowledge base
+
+**Site: https://mascza.github.io/suzuki-swift-2024/**
+
+Notes, measurements and free templates for the 2024-onwards Suzuki Swift:
+Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 1.2 Dualjet Hybrid (series UZ, type AOL312), Australia Swift Hybrid (UZ).
+
+- **Sound quality on the factory head unit**: speakers compared, the chosen Focal PS 165 FSE, adapter ring, door damping (after AQUA's ZCEDS kit) and wiring notes.
+- **Spare-wheel well damping** with Dynamat Xtreme: 3D scan, 15-piece cut plan on four 81 × 45 cm sheets, 1:1 A4 templates.
+- **Spare wheel**: what Suzuki sells, and a T125/70 R16 space-saver candidate (to be confirmed).
+
+## Files
+
+| Path | What |
+|---|---|
+| `index.html` | the page |
+| `files/suzuki-swift-2024-focal-speaker-adapter-v0.scad` | parametric speaker adapter (OpenSCAD), prototype, not test-fitted |
+| `files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl` | the same, rendered at h = 20 mm |
+| `assets/` | stylesheet, diagram, 3D preview, social card |
+
+Template PDFs and the trunk scan will be added under `files/`.
+
+## Corrections
+
+Measured something on your own Swift (door depth, hole spacing, spare-wheel fit)? Open an issue.
+
+## Licence
+
+Text, scan and spare-well templates: CC BY 4.0. Speaker adapter files: CC BY-SA 4.0 (door-side geometry after zarkov1994's Thingiverse 6607869 Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use. Not affiliated with Suzuki or any maker or shop named.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mascza.github.io/suzuki-swift-2024/sitemap.xml
