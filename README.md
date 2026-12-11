@@ -9,7 +9,8 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 
 - **Sound quality on the factory head unit**: speakers compared, the chosen Focal PS 165 FSE, adapter ring, door damping (after AQUA's ZCEDS kit) and wiring notes.
 - **Spare-wheel well damping** with Dynamat Xtreme: 3D scan, 15-piece cut plan on four 81 × 45 cm sheets, 1:1 A4 templates.
-- **Spare wheel**: what Suzuki sells, and a T125/70 R16 space-saver candidate (to be confirmed).
+- **Spare wheel**: what Suzuki sells, and why a 115-wide space saver on a short-offset wheel lies flat in the well.
+- **Road-tested**: a 7,000 km fully loaded camping trip, what fits in the car, emergency kit, tyres (CrossClimate 3 in 195/55 R16), paint and corrosion.
 
 ## Files
 
