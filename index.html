@@ -51,7 +51,7 @@
   <div class="wrap">
     <p class="kicker">Suzuki Swift · 2024 onwards · DIY knowledge base</p>
     <h1>Suzuki Swift 2024+ (ZCEDS / ZDEDS, series UZ): speaker upgrade, sound damping and spare wheel</h1>
-    <p class="lede">Notes, measurements and free templates from one owner's 2025 Swift 1.2 Dualjet Hybrid (EU spec, left-hand drive, built in Japan). Each claim says where it comes from, and anything not yet checked on the car is marked as such.</p>
+    <p class="lede">Notes, measurements and free templates for the Suzuki Swift sold since December 2023, from one owner's 2025 Swift 1.2 Dualjet Hybrid (EU spec, left-hand drive, built in Japan). Each claim says where it comes from, and anything not yet checked on the car is marked as such.</p>
     <ul class="codes" aria-label="Names and codes this page applies to">
       <li><b>ZCEDS</b> hybrid 2WD</li>
       <li><b>ZDEDS</b> hybrid 4WD</li>
@@ -69,14 +69,15 @@
 <nav class="toc" aria-label="Contents">
   <div class="wrap">
     <ol>
-      <li><a href="#sound">1. Sound quality</a></li>
-      <li><a href="#doors">1.6 Door damping</a></li>
-      <li><a href="#trunk">2. Spare-wheel well damping</a></li>
+      <li><a href="#sound">1. Speaker upgrade</a></li>
+      <li><a href="#doors">1.6 Door sound deadening</a></li>
+      <li><a href="#trunk">2. Spare-wheel well deadening</a></li>
       <li><a href="#spare">3. Spare wheel</a></li>
       <li><a href="#notes">4. Related notes</a></li>
       <li><a href="#model">5. Model codes</a></li>
-      <li><a href="#downloads">6. Downloads</a></li>
-      <li><a href="#sources">7. Sources</a></li>
+      <li><a href="#faq">6. Quick answers</a></li>
+      <li><a href="#downloads">7. Downloads</a></li>
+      <li><a href="#sources">8. Sources</a></li>
     </ol>
   </div>
 </nav>
@@ -94,17 +95,17 @@
 
 <!-- ============================================================ 1. SOUND -->
 <section id="sound">
-<h2>1. Sound quality on the factory head unit</h2>
+<h2>1. Swift 2024 speaker upgrade on the factory head unit</h2>
 
 <div class="summary">
   <p><b>Goal:</b> clearer sound and less road noise while keeping the factory 9-inch head unit, with no amplifier or DSP. Damp the front doors, then replace the front speakers. The rear speakers stay factory for now.</p>
-  <p><b>Chosen front set:</b> <span class="pick">Focal PS 165 FSE</span> (Flax Evo, slim): the shallowest of the sets we compared, 4 Ω, and made in France. The plan: an adapter ring over the Suzuki three-hole pattern, and the tweeter in the factory sail-panel position.</p>
+  <p><b>Chosen front set:</b> <span class="pick">Focal PS 165 FSE</span> (Flax Evo, slim): the shallowest of the sets we compared, 4 Ω, and made in France. The plan: a 3D-printed adapter ring (free STL below) over the Suzuki three-hole pattern, and the tweeter in the factory sail-panel position.</p>
   <p><b>Inspired by:</b> <a href="https://akaike-ccs.com/swiftzcedsspeaker/">Akaike's ZCEDS install</a> (Bewith Reference AM, Japan) and <a href="https://aqua-alarm.com/?pid=180952113">AQUA's pre-cut door kit</a> with its <a href="#aqua-video">install video</a>.</p>
 </div>
 
 <h3 id="factory">1.1 What the factory system is</h3>
 <ul>
-  <li>Six-speaker cars have a 16 cm woofer in each front door, a tweeter in the sail-panel cover inside each door mirror, and rear-door speakers. <span class="tag">M</span> <span class="tag">U</span></li>
+  <li>Six-speaker cars have a woofer in each front door, a tweeter in the sail-panel cover inside each door mirror, and rear-door speakers. <span class="tag">M</span> <span class="tag">U</span></li>
   <li>The front woofer is one piece with its resin bracket. Three screws hold it, going into plastic tapping grommets in the door steel. <span class="tag">M</span> (Pioneer JUST FIT)</li>
   <li>The tweeter runs in parallel with the woofer on the same channel. Pioneer says to unplug the factory tweeter when you replace the woofer, because the combined impedance drops. <span class="tag">M</span></li>
   <li>Suzuki uses one speaker hole position across its cars, according to the Japanese baffle maker ES Technical Works. <span class="tag">U</span> Measured from a Vitara ring built on the OEM pegs, that is <b>3 holes at 120° on a Ø154 mm circle, 133.4 mm apart</b>. <span class="tag">I</span> This has not yet been measured on a ZCEDS.</li>
@@ -171,7 +172,7 @@
 <p>The Focal frame (flange Ø165, 4 slots 3.8 mm wide on Ø155.5, basket Ø143.6) is shared by the FSE, FE and 165 SF, so one adapter serves all three and can be made before the final choice. <span class="tag">M</span></p>
 <div class="figrow">
   <figure>
-    <img class="diagram" src="assets/adapter-pattern.svg" width="448" height="464" alt="Adapter hole pattern: door holes D1 to D3 at 120 degrees on 154 mm, Focal holes F1 to F4 at 90 degrees on 155.5 mm, 45 degrees from D1" loading="lazy">
+    <img class="diagram" src="assets/adapter-pattern.svg" width="448" height="464" alt="Adapter ring hole pattern for the Suzuki Swift 2024 front door: door holes D1 to D3 at 120 degrees on 154 mm, Focal holes F1 to F4 at 90 degrees on 155.5 mm, 45 degrees from D1" loading="lazy">
     <figcaption>Hole pattern, viewed from the speaker side. Door holes in orange, Focal holes in blue.</figcaption>
   </figure>
   <div>
@@ -206,24 +207,34 @@
 <tbody>
 <tr><td class="num">12</td><td class="num">42.5</td><td class="num">23.2</td><td></td></tr>
 <tr><td class="num">16</td><td class="num">38.5</td><td class="num">27.2</td><td>UTTERG NCDQ-1 ring</td></tr>
-<tr class="chosen"><td class="num">20</td><td class="num">34.5</td><td class="num">31.2</td><td>Vitara ring; our prototype default</td></tr>
+<tr class="chosen"><td class="num">18</td><td class="num">36.5</td><td class="num">29.2</td><td>our ring (download)</td></tr>
+<tr><td class="num">20</td><td class="num">34.5</td><td class="num">31.2</td><td>Vitara ring; parametric version default</td></tr>
 <tr><td class="num">23.5</td><td class="num">31.0</td><td class="num">34.7</td><td>previous-gen ZC33S OEM standoff</td></tr>
 </tbody></table></div>
 <p class="muted">For reference, the previous-generation ZC33S factory speaker sits 32.5 mm behind the steel and its flange plus sponge reach 31.5 mm in front (owner measurement, not confirmed for the ZCEDS). <span class="tag">U</span></p>
 
-<h4>Ring options</h4>
+<h4>The ring we print</h4>
+<p>Our ring for the Focal frame on the Suzuki door pattern (<a href="#downloads">free STL</a>). Print two, one per door: the door pattern repeats every 120°, so the same ring fits both doors.</p>
+<ul>
+  <li>Ø170 outside, Ø145 bore, 18 mm high. At this height the FSE reaches 36.5 mm behind the door steel and its front sits 29.2 mm in front of it.</li>
+  <li>Door side: 3 × Ø4.8 holes at 120° on Ø154. Above each, a scalloped notch runs from the speaker face down to a floor about 11 mm thick, so the door-screw heads sit below the speaker seat.</li>
+  <li>Speaker side: 4 × Ø3.6 holes (M3) on Ø155.5 at 90°, clocked 45° from the door holes, with Ø5.3 × 9 mm pockets from the door side for M3 inserts.</li>
+  <li><b>Material:</b> ABS or ASA should be good. We are printing it in PC-CF (polycarbonate with carbon fibre), which should be very good. Avoid PLA, which softens in a hot door.</li>
+</ul>
+<div class="note warn"><b>Not test-fitted yet</b> (first print under way, December 2026). Before relying on it, check that the three door holes on your car are 133.4 mm apart (centre to centre). Fit a 3 mm closed-cell gasket on both faces.</div>
+
+<div class="viewer" id="viewer-adapter">
+  <p><b>3D: adapter ring, 18 mm</b> <span class="muted">(46 kB)</span></p>
+  <button class="btn" type="button" data-src="assets/adapter-ring-h18.glb" data-alt="3D-printed speaker adapter ring for the Suzuki Swift 2024 front door and Focal PS 165 FSE">Show 3D model</button>
+</div>
+
+<h4>Other ring options</h4>
 <ol>
   <li><b>UTTERG NCDQ-1</b> (Amazon.co.jp, about €6): resin "Suzuki" spacer, Ø161 / Ø144, screw spacing 155.5, 16 mm high. <span class="tag">R</span> The listing photo's proportions don't match the listed bore, so check the bore, hole count and angles before relying on it.</li>
   <li><b><a href="https://www.thingiverse.com/thing:6607869">Thingiverse 6607869</a></b>, "Suzuki Vitara Speaker Ring Adapter" by zarkov1994 (CC BY-SA): built on the OEM pegs and screws. Ø167 / Ø146, 20 mm, door holes 3 × 120° on Ø154. Its eight speaker holes sit on Ø158, which doesn't match Focal's Ø155.5.</li>
   <li><b>Pioneer UD-K536 / UD-K626</b>: listed for the car, but they use M5 hardware, which is too big for Focal's 3.8 mm slots, and their dimensions aren't published.</li>
-  <li><b>Our prototype v0</b> (<a href="#downloads">download</a>): parametric OpenSCAD source + STL. Ø168 / Ø146.4 × 20 mm. The door side copies the Vitara ring's OEM-peg pockets (6.5 mm square to 10 mm, Ø4.5 hole, Ø9 counterbore). Focal holes are Ø4 for M3 heat-set inserts. At h = 20 the FSE's front sits about where the previous-generation factory speaker's front sat.</li>
+  <li><b>Parametric version</b> (<a href="#downloads">OpenSCAD + STL</a>): the same hole pattern with Vitara-style pockets over the OEM pegs, 20 mm by default, for anyone who needs another height. Untested.</li>
 </ol>
-<div class="note warn"><b>Prototype v0 has not been test-fitted.</b> Before printing, check that the three door holes are 133.4 mm apart (centre to centre). Print it in PETG or ASA (not PLA: doors get hot), with 4+ perimeters and 100 % infill around the holes. Fit a 3 mm closed-cell gasket on both faces.</div>
-
-<div class="viewer" id="viewer-adapter">
-  <p><b>3D: speaker adapter v0</b> <span class="muted">(70 kB)</span></p>
-  <button class="btn" type="button" data-src="assets/adapter-v0-h20.glb" data-alt="Speaker adapter ring prototype v0 for the Suzuki Swift 2024 front door and Focal PS 165 FSE">Show 3D model</button>
-</div>
 
 <h3 id="measure">1.5 Measure before you buy (door card off)</h3>
 <ul>
@@ -233,7 +244,7 @@
   <li><b>D</b>: OEM tweeter body Ø, flange Ø and depth, and the spacing of its fixing bosses in the sail panel.</li>
 </ul>
 
-<h3 id="doors">1.6 Front-door damping</h3>
+<h3 id="doors">1.6 Front-door sound deadening</h3>
 <p>AQUA, a shop in Matsumoto (Nagano, Japan), sells a <a href="https://aqua-alarm.com/?pid=180952113">pre-cut front-door damping kit for the ZCEDS/ZDEDS</a> (¥38,500). It contains 24 inner-panel pieces, 8 outer-panel pieces, 4 impact-beam pieces, speaker absorbers and 22 clip pads, about 4.2 kg in total. They also sell a <a href="https://aqua-alarm.com/?pid=180951117">KICKER speaker kit</a> for the same doors. Their video shows the whole install; the door damping runs from <a href="https://www.youtube.com/watch?v=VjIGTGmTsrM&amp;t=2402s">40:02 to 57:14</a>. <span class="tag">R</span></p>
 <figure id="aqua-video">
   <div class="video">
@@ -297,7 +308,7 @@
 
 <!-- ============================================================ 2. TRUNK -->
 <section id="trunk">
-<h2>2. Spare-wheel well damping with Dynamat Xtreme</h2>
+<h2>2. Spare-wheel well sound deadening with Dynamat Xtreme</h2>
 <div class="summary">
   <p>The boot of the 2024 Swift has an empty spare-wheel well under the floor board. We scanned it with an iPhone LiDAR (Scaniverse), measured it and unfolded its curved walls into flat pieces. The result is a <b>15-piece cut plan on four 81 × 45 cm Dynamat Xtreme sheets</b>, printed 1:1 on A4, with Ø70 mm holes left open over the three drain plugs and the centre boss.</p>
 </div>
@@ -393,7 +404,7 @@
 
 <!-- ============================================================ 3. SPARE WHEEL -->
 <section id="spare">
-<h2>3. Spare wheel: problem and candidate solution</h2>
+<h2>3. Swift 2024 spare wheel: problem and candidate solution</h2>
 <div class="summary">
   <p><b>Problem:</b> the 2024+ Swift comes with a tyre repair kit at best, not a spare. Suzuki doesn't sell a spare-wheel kit for this generation, though the well and its centre hold-down boss are there.</p>
   <p><b>Candidate:</b> a Suzuki <b>T125/70 R16</b> space saver (4 × 100). Its size and fit in this well are <b>still to be confirmed</b>; this section will be updated when the right wheel is found.</p>
@@ -458,9 +469,26 @@
 <p class="muted"><b>Not this car:</b> the 2017–2023 Swift (e.g. ZC83S, ZC13S, Swift Sport ZC33S; "SWIFT V (AZ)" in parts catalogues, "AZ" in Australia). Its doors, boot and parts differ, although some findings here (the Suzuki speaker-hole pattern, for one) are shared across Suzukis.</p>
 </section>
 
+<!-- ============================================================ 6. FAQ -->
+<section id="faq">
+<h2>6. Quick answers</h2>
+<h3>Does the 2024 Suzuki Swift come with a spare wheel?</h3>
+<p>No. It comes with a tyre repair or inflation kit at most, and Suzuki's EU accessory catalogue for this model lists no spare-wheel kit. The boot still has the well and a threaded hold-down boss; a T125/70 R16 space saver is the candidate (<a href="#spare">section 3</a>).</p>
+<h3>Which speakers fit the 2024 Swift front doors without changing the head unit?</h3>
+<p>165 mm component sets on an adapter ring. Pioneer lists its 17 cm sets for this car. We chose the Focal PS 165 FSE (54.5 mm deep, 4 Ω); 3 Ω sets are a risk because the factory head unit's minimum load isn't published (<a href="#speakers">section 1.2</a>).</p>
+<h3>What is the Swift's front speaker mounting pattern?</h3>
+<p>Three screws at 120° on a Ø154 mm circle, 133.4 mm apart, the pattern Suzuki shares across models (measured from a Vitara ring; confirm on your car). Our free adapter ring STL turns it into Focal's 4 × 90° on Ø155.5 (<a href="#adapter">section 1.4</a>).</p>
+<h3>Where are the tweeters?</h3>
+<p>On six-speaker cars, in the sail-panel cover on the inside of each door mirror, wired in parallel with the door woofer (<a href="#factory">section 1.1</a>).</p>
+<h3>How much Dynamat Xtreme does the spare-wheel well need?</h3>
+<p>Four 81 × 45 cm sheets for walls, floor and the surrounding shelves: 15 pieces, about 0.94 m², with 1:1 templates (<a href="#trunk">section 2</a>). Two sheets cover the walls and shelves only.</p>
+<h3>What are the model codes of the new Swift?</h3>
+<p>ZCEDS (hybrid, 2WD) and ZDEDS (hybrid, 4WD); in Japan also ZCDDS and ZDDDS (non-hybrid). Series UZ, "SWIFT VI (ZC, ZD)" in EU parts catalogues, type AOL312 (<a href="#model">section 5</a>).</p>
+</section>
+
 <!-- ============================================================ 6. DOWNLOADS -->
 <section id="downloads">
-<h2>6. Downloads</h2>
+<h2>7. Downloads</h2>
 <p>Free to use. Print templates at 100 %.</p>
 <div class="tbl"><table>
 <thead><tr><th>File</th><th>What</th><th>Format</th><th></th></tr></thead>
@@ -468,15 +496,15 @@
 <tr id="dl-well"><td>Spare-wheel well cut templates v15</td><td>4 Dynamat Xtreme sheets, 15 pieces, 36 pages (overview, sheet plans, 33 A4 tiles 1:1)</td><td>PDF</td><td class="pending">upload pending</td></tr>
 <tr id="dl-doors"><td>Front-door damping templates v5</td><td>both front doors, 3 sheets, 19 pages (overviews, sheet plans, 1:1 templates)</td><td>PDF</td><td class="pending">upload pending</td></tr>
 <tr id="dl-scan"><td>Trunk / spare-wheel well 3D scan</td><td>Scaniverse LiDAR scan the templates were made from</td><td>GLB</td><td class="pending">upload pending</td></tr>
-<tr><td>Speaker adapter v0, h = 20 mm</td><td>Focal PS 165 FSE / FE / 165 SF on the Suzuki 3-hole door pattern. Not test-fitted.</td><td>STL</td><td class="dl"><a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl" download>Download</a></td></tr>
-<tr><td>Speaker adapter v0, source</td><td>parametric (height, bore, insert size)</td><td>OpenSCAD</td><td class="dl"><a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-v0.scad" download>Download</a></td></tr>
+<tr><td>Speaker adapter ring, h = 18 mm</td><td>Focal PS 165 FSE / FE / 165 SF on the Suzuki 3-hole door pattern. The ring we print (two per car). ABS / ASA / PC-CF. Not yet test-fitted.</td><td>STL</td><td class="dl"><a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-ring-h18.stl" download>Download</a></td></tr>
+<tr><td>Parametric adapter (alternative)</td><td>OpenSCAD source, plus an STL at h = 20 mm with Vitara-style peg pockets. Untested.</td><td>SCAD, STL</td><td class="dl"><a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-v0.scad" download>SCAD</a> <a class="btn" href="files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl" download>STL</a></td></tr>
 <tr><td>Adapter hole pattern</td><td>the diagram in section 1.4</td><td>SVG</td><td class="dl"><a class="btn" href="assets/adapter-pattern.svg" download>Download</a></td></tr>
 </tbody></table></div>
 </section>
 
 <!-- ============================================================ 7. SOURCES -->
 <section id="sources">
-<h2>7. Sources and credits</h2>
+<h2>8. Sources and credits</h2>
 <h4>Inspiration</h4>
 <ul>
   <li>Akaike CCS (Japan), Bewith install in a Swift ZCEDS: <a href="https://akaike-ccs.com/swiftzcedsspeaker/">akaike-ccs.com/swiftzcedsspeaker</a></li>
@@ -521,7 +549,7 @@
 <footer>
   <div class="wrap">
     <p>Maintained by <a href="https://github.com/mascza">mascza</a>. Corrections and measurements from other owners are welcome: <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue</a>.</p>
-    <p>Text, scan and spare-well templates: CC BY 4.0. Speaker adapter files: CC BY-SA 4.0 (door-side geometry after zarkov1994's Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use, so please credit AQUA, or buy their kit if you are in Japan.</p>
+    <p>Text, scan, spare-well templates and the adapter ring: CC BY 4.0. Parametric adapter: CC BY-SA 4.0 (peg pockets after zarkov1994's Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use, so please credit AQUA, or buy their kit if you are in Japan.</p>
     <p>Not affiliated with Suzuki, Focal, Dynamat, AQUA, Akaike or any shop named here. DIY at your own risk: disconnect the 12 V battery before working near airbags, seat connectors or speaker wiring.</p>
   </div>
 </footer>

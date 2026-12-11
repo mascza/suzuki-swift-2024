@@ -16,8 +16,9 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 | Path | What |
 |---|---|
 | `index.html` | the page |
-| `files/suzuki-swift-2024-focal-speaker-adapter-v0.scad` | parametric speaker adapter (OpenSCAD), prototype, not test-fitted |
-| `files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl` | the same, rendered at h = 20 mm |
+| `files/suzuki-swift-2024-focal-speaker-adapter-ring-h18.stl` | speaker adapter ring for the Focal PS 165 FSE / FE / 165 SF on the Suzuki door pattern, 18 mm, print two (ABS / ASA / PC-CF) |
+| `files/suzuki-swift-2024-focal-speaker-adapter-v0.scad` | parametric alternative (OpenSCAD), untested |
+| `files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl` | the parametric one rendered at h = 20 mm |
 | `assets/` | stylesheet, diagram, 3D preview, social card |
 
 Template PDFs and the trunk scan will be added under `files/`.
@@ -28,4 +29,4 @@ Measured something on your own Swift (door depth, hole spacing, spare-wheel fit)
 
 ## Licence
 
-Text, scan and spare-well templates: CC BY 4.0. Speaker adapter files: CC BY-SA 4.0 (door-side geometry after zarkov1994's Thingiverse 6607869 Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use. Not affiliated with Suzuki or any maker or shop named.
+Text, scan, spare-well templates and the adapter ring: CC BY 4.0. Parametric adapter: CC BY-SA 4.0 (peg pockets after zarkov1994's Thingiverse 6607869 Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use. Not affiliated with Suzuki or any maker or shop named.

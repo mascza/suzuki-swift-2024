@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -110 224 232" width="448" height="464" role="img" aria-labelledby="t d">
-<title id="t">Speaker adapter hole pattern, Suzuki Swift 2024+ front door to Focal PS 165 FSE/FE</title>
-<desc id="d">Ring outer diameter 168 mm, bore 146.4 mm. Door holes D1 to D3: three at 120 degrees on a 154 mm circle. Focal holes F1 to F4: four at 90 degrees on a 155.5 mm circle, clocked 45 degrees from D1. Viewed from the speaker side.</desc>
+<title id="t">Speaker adapter ring hole pattern, Suzuki Swift 2024+ front door to Focal PS 165 FSE/FE</title>
+<desc id="d">Ring outer diameter 170 mm, bore 145 mm, height 18 mm. Door holes D1 to D3: three at 120 degrees on a 154 mm circle. Focal holes F1 to F4: four at 90 degrees on a 155.5 mm circle, clocked 45 degrees from D1. Viewed from the speaker side.</desc>
 <style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:9px;fill:#334}.s{font-size:8px;fill:#445}.ring{fill:#e9edf3;stroke:#7a8696;stroke-width:.6}.bore{fill:#fff;stroke:#7a8696;stroke-width:.6}.pcd{fill:none;stroke:#9aa5b3;stroke-width:.35;stroke-dasharray:2 1.6}.door{fill:#fff;stroke:#c2410c;stroke-width:.8}.cb{fill:none;stroke:#c2410c;stroke-width:.5;stroke-dasharray:1.2 .8}.foc{fill:#fff;stroke:#1d4ed8;stroke-width:.8}.ax{stroke:#c8ced6;stroke-width:.3}.lab{font-size:10px;font-weight:700}</style>
-<circle class="ring" r="84.0"/><circle class="bore" r="73.2"/>
+<circle class="ring" r="85.0"/><circle class="bore" r="72.5"/>
 <line class="ax" x1="0" y1="-98" x2="0" y2="98"/><line class="ax" x1="-98" y1="0" x2="98" y2="0"/>
 <circle class="pcd" r="77.0"/>
-<circle class="cb" cx="0.00" cy="-77.00" r="4.5"/><circle class="door" cx="0.00" cy="-77.00" r="2.25"/>
+<circle class="cb" cx="0.00" cy="-77.00" r="5"/><circle class="door" cx="0.00" cy="-77.00" r="2.4"/>
 <text class="lab" x="0.00" y="-91.50" text-anchor="middle" style="fill:#c2410c">D1</text>
-<circle class="cb" cx="66.68" cy="38.50" r="4.5"/><circle class="door" cx="66.68" cy="38.50" r="2.25"/>
+<circle class="cb" cx="66.68" cy="38.50" r="5"/><circle class="door" cx="66.68" cy="38.50" r="2.4"/>
 <text class="lab" x="82.27" y="51.00" text-anchor="middle" style="fill:#c2410c">D2</text>
-<circle class="cb" cx="-66.68" cy="38.50" r="4.5"/><circle class="door" cx="-66.68" cy="38.50" r="2.25"/>
+<circle class="cb" cx="-66.68" cy="38.50" r="5"/><circle class="door" cx="-66.68" cy="38.50" r="2.4"/>
 <text class="lab" x="-82.27" y="51.00" text-anchor="middle" style="fill:#c2410c">D3</text>
-<circle class="foc" cx="54.98" cy="-54.98" r="2"/>
+<circle class="foc" cx="54.98" cy="-54.98" r="1.8"/>
 <text class="lab" x="45.79" y="-42.29" text-anchor="middle" style="fill:#1d4ed8">F1</text>
-<circle class="foc" cx="54.98" cy="54.98" r="2"/>
+<circle class="foc" cx="54.98" cy="54.98" r="1.8"/>
 <text class="lab" x="45.79" y="49.29" text-anchor="middle" style="fill:#1d4ed8">F2</text>
-<circle class="foc" cx="-54.98" cy="54.98" r="2"/>
+<circle class="foc" cx="-54.98" cy="54.98" r="1.8"/>
 <text class="lab" x="-45.79" y="49.29" text-anchor="middle" style="fill:#1d4ed8">F3</text>
-<circle class="foc" cx="-54.98" cy="-54.98" r="2"/>
+<circle class="foc" cx="-54.98" cy="-54.98" r="1.8"/>
 <text class="lab" x="-45.79" y="-42.29" text-anchor="middle" style="fill:#1d4ed8">F4</text>
-<text x="0" y="-16" text-anchor="middle" style="font-weight:600">bore Ø146.4</text>
-<text x="0" y="0" text-anchor="middle" class="s" style="fill:#c2410c">D: 3 × 120° on Ø154</text>
-<text x="0" y="12" text-anchor="middle" class="s" style="fill:#1d4ed8">F: 4 × 90° on Ø155.5</text>
+<text x="0" y="-16" text-anchor="middle" style="font-weight:600">bore Ø145</text>
+<text x="0" y="0" text-anchor="middle" class="s" style="fill:#c2410c">D: 3 × Ø4.8, 120° on Ø154</text>
+<text x="0" y="12" text-anchor="middle" class="s" style="fill:#1d4ed8">F: 4 × Ø3.6, 90° on Ø155.5</text>
 <text x="0" y="24" text-anchor="middle" class="s">F1 is 45° from D1</text>
-<text x="0" y="104" text-anchor="middle" class="s">Ø168 × 20 mm · speaker side up</text>
+<text x="0" y="104" text-anchor="middle" class="s">Ø170 × 18 mm · speaker side up</text>
 <text x="0" y="116" text-anchor="middle" class="s">angles clockwise from D1</text>
 </svg>
