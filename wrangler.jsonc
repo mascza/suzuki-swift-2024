@@ -23,5 +23,7 @@
   // The site's address. www.zabriskie.fyi is sent to https://zabriskie.fyi by a Redirect Rule in the dashboard.
   "routes": [{ "pattern": "zabriskie.fyi", "custom_domain": true }],
   // The workers.dev address stays on as a preview; site/_headers marks it noindex.
-  "workers_dev": true
+  "workers_dev": true,
+  // No extra per-version preview addresses: they would be copies of the site under other names.
+  "preview_urls": false
 }
