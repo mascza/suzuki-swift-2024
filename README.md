@@ -19,9 +19,10 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 | `files/suzuki-swift-2024-focal-speaker-adapter-ring-h18.stl` | speaker adapter ring for the Focal PS 165 FSE / FE / 165 SF on the Suzuki door pattern, 18 mm, print two (ABS / ASA / PC-CF) |
 | `files/suzuki-swift-2024-focal-speaker-adapter-v0.scad` | parametric alternative (OpenSCAD), untested |
 | `files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl` | the parametric one rendered at h = 20 mm |
-| `assets/` | stylesheet, diagram, 3D preview, social card |
-
-Template PDFs and the trunk scan will be added under `files/`.
+| `files/suzuki-swift-2024-spare-wheel-well-dynamat-templates-v15.pdf` | spare-wheel well cut templates, 4 × Dynamat Xtreme 81 × 45 cm, 36 A4 pages at 1:1 |
+| `files/suzuki-swift-2024-front-door-damping-templates-v5.pdf` | front-door damping templates (after AQUA's ZCEDS kit), 19 A4 pages |
+| `files/suzuki-swift-2024-trunk-spare-wheel-well-scan.glb` | Scaniverse LiDAR scan of the boot and spare-wheel well |
+| `assets/` | stylesheet, diagram, 3D previews, page images, social card |
 
 ## Corrections
 
