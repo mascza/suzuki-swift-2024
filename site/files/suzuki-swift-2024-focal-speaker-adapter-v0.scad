@@ -1,7 +1,7 @@
 // Front-door speaker adapter ring, prototype v0 - NOT TEST-FITTED YET
 // Car:      Suzuki Swift 2024+ (ZCEDS / ZDEDS / ZCDDS / ZDDDS, EU "SWIFT VI", AU "UZ")
 // Speaker:  Focal PS 165 FSE / PS 165 FE / 165 SF (flange 165, 4 slots on 155.5, basket 143.6)
-// Source:   https://mascza.github.io/suzuki-swift-2024/  (section 1.4)
+// Source:   https://zabriskie.fyi/speakers/#adapter
 // Door-side geometry follows the measured Suzuki pattern of Thingiverse 6607869
 // "Suzuki Vitara Speaker Ring Adapter" by zarkov1994 (CC BY-SA): 3 holes at 120 deg on 154 mm.
 // Licence of this file: CC BY-SA 4.0.

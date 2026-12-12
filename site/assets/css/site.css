@@ -9,6 +9,10 @@
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/barlow-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+/* Stand-ins while the files above load: Arial scaled to the width of Barlow, so lines break in the same places. */
+@font-face { font-family: "Barlow fallback"; font-weight: 400 500; src: local("Arial"), local("Liberation Sans"); size-adjust: 94.9%; }
+@font-face { font-family: "Barlow fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 91.1%; }
+@font-face { font-family: "Barlow Semi Condensed fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 82.5%; }
 
 :root {
   --paper: #fcfbf9;
@@ -19,6 +23,7 @@
   --muted: #6c635a;
   --rule: #e2dcd2;
   --rule-strong: #cfc7bb;
+  --field-rule: #8f867c;
   --link: #48448a;
   --link-hover: #2c2969;
   --pick-bg: #f6ead0;
@@ -37,15 +42,15 @@
   --s7: #66638a; --s7-ink: #fbfaff;
   --s8: #3e3330; --s8-ink: #fbf5ef;
 
-  --font: "Barlow", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  --font-cond: "Barlow Semi Condensed", "Barlow", "Arial Narrow", system-ui, sans-serif;
+  --font: "Barlow", "Barlow fallback", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-cond: "Barlow Semi Condensed", "Barlow Semi Condensed fallback", "Barlow", "Arial Narrow", system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
   --step-2: 1.625rem;
   --step-3: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem);
-  --measure: 68ch;
+  --measure: 36rem; /* about 75 characters of body text a line (40.8rem gave 85 to 90). In rem, so that notes, sources and other smaller text keep the same column width */
   --wide: 880px;
   --side: 248px;
   --onpage: 220px;
@@ -63,6 +68,7 @@
     --muted: #a99f94;
     --rule: #38332e;
     --rule-strong: #4a443e;
+    --field-rule: #7a7269;
     --link: #b3aef0;
     --link-hover: #d6d3ff;
     --pick-bg: #3a2f1a;
@@ -87,8 +93,9 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0
 a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 ::selection { background: rgba(72, 68, 138, 0.22); }
+@media (prefers-color-scheme: dark) { ::selection { background: rgba(179, 174, 240, 0.3); } }
 b, strong { font-weight: 600; }
-h1, h2, h3, h4 { font-family: var(--font-cond); font-weight: 700; line-height: 1.12; margin: 0; color: var(--ink); }
+h1, h2, h3, h4 { font-family: var(--font-cond); font-weight: 700; line-height: 1.12; margin: 0; color: var(--ink); text-wrap: pretty; }
 h1 { font-size: var(--step-3); letter-spacing: -0.012em; }
 h2 { font-size: var(--step-2); font-weight: 700; margin: 2.6rem 0 0.8rem; }
 h3 { font-size: var(--step-1); font-weight: 600; margin: 1.9rem 0 0.5rem; }
@@ -97,14 +104,17 @@ p { margin: 0 0 1rem; }
 ul, ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
 li { margin: 0.28rem 0; }
 li::marker { color: var(--muted); }
+p, li, td, figcaption { text-wrap: pretty; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 small, .small { font-size: var(--step--1); }
 .muted { color: var(--muted); }
 .nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-space { font-size: 0; } /* a space that is read and copied but takes no room, where a margin already parts two things for the eye */
 
 .skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: var(--radius); }
 .skip:focus { top: 8px; }
+main:focus-visible { outline: none; } /* focused only by the skip link, to start reading there: it is not a control */
 
 /* ---------- Ukraine strip ---------- */
 .ukraine { background: var(--panel); border-bottom: 1px solid var(--rule); font-size: var(--step--1); line-height: 1.45; }
@@ -140,7 +150,7 @@ small, .small { font-size: var(--step--1); }
   color: var(--ink); font: inherit; font-size: 0.95rem; padding: 0 14px 0 36px;
 }
 .search input::placeholder { color: var(--muted); }
-.search input:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 3px rgba(72, 68, 138, 0.18); }
+.search input:focus { outline: 2px solid var(--link); outline-offset: -1px; border-color: var(--link); box-shadow: 0 0 0 3px rgba(72, 68, 138, 0.18); }
 .search svg { position: absolute; left: 12px; top: 11px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
 .search kbd { position: absolute; right: 10px; top: 9px; font: 600 0.72rem var(--font); color: var(--muted); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 1px 6px; }
 .search input:focus ~ kbd, .search input:not(:placeholder-shown) ~ kbd { display: none; }
@@ -151,9 +161,11 @@ small, .small { font-size: var(--step--1); }
 .search-results[hidden] { display: none; }
 .search-results a { display: grid; grid-template-columns: 6px 1fr; gap: 10px; padding: 9px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; }
 .search-results a:hover, .search-results a[aria-selected="true"] { background: var(--panel); }
+/* The result that Enter will open has a ring inside it: the tint alone is 1.09:1 against the panel. */
+.search-results a[aria-selected="true"] { outline: 2px solid var(--link); outline-offset: -2px; }
 .search-results .sw { border-radius: 2px; }
-.search-results .r-title { font-weight: 600; line-height: 1.3; }
-.search-results .r-page { font-size: 0.8rem; color: var(--muted); }
+.search-results .r-title { font-weight: 600; line-height: 1.3; margin-right: 0.35em; }
+.search-results .r-page { display: inline-block; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 .search-results .r-snip { font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
 .search-results mark { background: var(--pick-bg); color: inherit; border-radius: 2px; padding: 0 1px; }
 .search-results .empty { padding: 12px; color: var(--muted); font-size: 0.92rem; }
@@ -182,10 +194,14 @@ small, .small { font-size: var(--step--1); }
 .strata .sections a { display: block; color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 3px 6px; border-radius: 4px; line-height: 1.3; }
 .strata .sections a:hover { color: var(--ink); background: var(--panel); }
 .strata .sections a.active { color: var(--ink); font-weight: 600; }
+/* Where the "On this page" list shows on the right, the sidebar does not repeat the sections. */
+@media (min-width: 1241px) { .strata .sections { display: none; } }
+.tagnote { margin: -0.4rem 0 1.4rem; }
 .strata .more { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; gap: 2px; }
 .strata .more a { color: var(--ink-2); text-decoration: none; padding: 5px 8px; border-radius: 4px; font-weight: 500; font-size: 0.95rem; }
 .strata .more a:hover { background: var(--panel); color: var(--ink); }
 .strata .more a[aria-current="page"] { background: var(--panel); color: var(--ink); font-weight: 600; }
+.strata a:focus-visible, .strata button:focus-visible { outline-offset: -3px; } /* the sidebar scrolls, so a ring outside the link is cut off at its edges */
 
 /* on this page (right) */
 .onpage { position: sticky; top: calc(var(--topbar) + 18px); align-self: start; padding: 34px 0; font-size: 0.9rem; }
@@ -207,10 +223,11 @@ small, .small { font-size: var(--step--1); }
 .chapter-head h1 { padding-top: 2px; }
 .chapter-head .of { grid-column: 2; color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .lede { font-size: 1.2rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 22px; max-width: 62ch; }
+.content > .lede { max-width: var(--measure); }
 
 h2 .secno { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; margin-right: 0.35em; }
 h2[id], h3[id] { position: relative; }
-.anchor { margin-left: 0.4em; color: var(--rule-strong); text-decoration: none; font-weight: 400; opacity: 0; transition: opacity 120ms; }
+.anchor { margin-left: 0.4em; color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; transition: opacity 120ms; }
 h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity: 1; }
 .anchor:hover { color: var(--link); }
 
@@ -228,27 +245,38 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity: 1; }
 .note > :last-child, .caution > :last-child { margin-bottom: 0; }
 
 /* source tags */
+/* A plain inline box, not an inline-block: only then does the no-break space in front of a tag keep it on the line of its claim. */
 .tag {
-  display: inline-grid; place-items: center; min-width: 1.35em; height: 1.35em; padding: 0 0.25em; margin: 0 0.1em; vertical-align: 0.08em;
+  display: inline; padding: 0.16em 0.36em 0.12em; margin: 0 0.1em; vertical-align: 0.08em; white-space: nowrap;
   font: 600 0.68rem/1 var(--font); color: var(--muted); border: 1px solid var(--rule-strong); border-radius: 4px; cursor: help;
 }
 .legend { font-size: 0.86rem; color: var(--muted); }
 .legend .tag { cursor: default; }
+/* A chapter without a Sources block (chapter 5): the legend still closes the chapter, so it gets the same rule and space. */
+.content > :not(.sources) + .legend { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 
 /* tables */
 .tbl { overflow-x: auto; margin: 0.6rem 0 1.4rem; border: 1px solid var(--rule); border-radius: var(--radius); -webkit-overflow-scrolling: touch; }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; line-height: 1.4; }
 th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
 thead th { background: var(--panel); font-weight: 600; color: var(--ink); white-space: nowrap; }
-tbody tr:last-child td { border-bottom: 0; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.chosen td { background: var(--pick-bg); }
 tr.chosen td:first-child { box-shadow: inset 4px 0 0 var(--s3); }
 .pick { display: inline-block; background: var(--s3); color: var(--s3-ink); font-weight: 600; font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; }
 .kv th { width: 34%; font-weight: 600; background: transparent; white-space: normal; }
+.kv thead th { background: var(--panel); }
 td .sub { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 3px; line-height: 1.35; }
 .compare td:first-child { min-width: 11rem; }
 .compare td:nth-child(2) { white-space: nowrap; }
+@media (min-width: 961px) {
+  /* With one-line headings the comparison needs 752px, more than the column has at 961 to 1084px and at 1241 to 1348px, where the Verdict column was cut off. Wrapped headings fit. */
+  .compare thead th { white-space: normal; }
+  .compare th:nth-child(4) { width: 22%; }
+  /* Chapter 8: the third column of every table starts at the same place and has room for the longer cells. */
+  .page-model-codes .tbl th:nth-child(3) { width: 45%; }
+}
 
 /* figures */
 figure { margin: 1.2rem 0 1.6rem; }
@@ -271,6 +299,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; line-heigh
 .btn .meta { font-weight: 400; opacity: 0.85; }
 @media (prefers-color-scheme: dark) { .btn { color: #17151f; } .btn:hover { color: #17151f; } }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.6rem 0 1.4rem; }
+li > .btn { margin-top: 0.3rem; }
 
 /* 3D viewer */
 .viewer { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); padding: 14px 16px; margin: 1rem 0 1.6rem; }
@@ -281,13 +310,23 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; line-heigh
 .viewer-stage button { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .viewer-stage model-viewer { width: 100%; height: 100%; border-radius: 4px; --poster-color: transparent; }
 .viewer-stage.loaded { background: var(--paper); }
+/* The picture of the ring is dark violet: on the dark stage it was 1.9:1. Brighter there, it reads as the ring it is. */
+@media (prefers-color-scheme: dark) { .viewer-stage .poster[src*="adapter-ring"] { filter: brightness(1.75) saturate(0.85); } }
+/* Turn, tilt and zoom by single presses, under the stage once the model is there. */
+.viewer-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 10px; }
+.viewer-keys .keyset { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.viewer-keys button { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--field-rule); border-radius: var(--radius); cursor: pointer; }
+.viewer-keys button:hover { border-color: var(--ink); background: var(--panel-2); }
+.viewer-keys svg { width: 18px; height: 18px; }
+@media (pointer: coarse) { .viewer-keys button { width: 44px; height: 44px; } }
 
 /* video facade */
 .video-wrap { margin: 1.2rem 0 1.6rem; }
-.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #1e1a17; }
+.video { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; background: #1e1a17; }
+.video::before { content: ""; grid-area: 1 / 1; aspect-ratio: 16 / 9; } /* 16:9 is the least height: the start button grows if its text needs more, the player is 16:9 */
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-start {
-  position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; color: #f3ede5; text-align: left; font: inherit;
+  position: relative; grid-area: 1 / 1; width: 100%; border: 0; cursor: pointer; color: #f3ede5; text-align: left; font: inherit;
   background: radial-gradient(120% 90% at 20% 10%, #4a3a2d 0%, #1e1a17 70%); display: grid; align-content: end; gap: 6px; padding: 26px;
 }
 .video-start .play { width: 64px; height: 64px; border-radius: 50%; background: #f3ede5; color: #1e1a17; display: grid; place-items: center; margin-bottom: 10px; }
@@ -295,11 +334,13 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; line-heigh
 .video-start .v-title { font-family: var(--font-cond); font-weight: 700; font-size: 1.5rem; line-height: 1.15; max-width: 30ch; }
 .video-start .v-note { font-size: 0.9rem; opacity: 0.8; }
 .video-start:hover .play { transform: scale(1.05); }
+.video-start:focus-visible { outline: 3px solid #f3ede5; outline-offset: -6px; } /* inside the block: .video clips what is outside, and violet on this brown is 2:1 */
 
 /* gallery */
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0 0.6rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; margin: 1rem 0 0.6rem; }
 .gallery figure { margin: 0; }
 .gallery a { display: block; border-radius: var(--radius); overflow: hidden; }
+body:has(dialog.lightbox[open]) { overflow: hidden; }
 .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: var(--radius); transition: transform 300ms ease; }
 .gallery a:hover img { transform: scale(1.02); }
 .gallery figcaption { font-size: 0.84rem; margin-top: 5px; }
@@ -311,6 +352,7 @@ dialog.lightbox::backdrop { background: rgba(18, 14, 11, 0.88); }
 .lb-bar { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
 .lb-bar button { font: 600 0.92rem var(--font); background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 .lb-bar button:hover { background: rgba(255, 255, 255, 0.22); }
+.lightbox :focus-visible { outline-color: #fff; } /* the light theme's violet is 1.7:1 on the dark backdrop */
 
 /* downloads */
 .dl-list { display: grid; gap: 10px; margin: 1rem 0 1.6rem; }
@@ -318,13 +360,14 @@ dialog.lightbox::backdrop { background: rgba(18, 14, 11, 0.88); }
 .dl .fmt { width: 52px; height: 60px; border-radius: 4px; background: var(--c, var(--panel-2)); color: var(--ci, var(--ink)); display: grid; place-items: end center; padding-bottom: 8px; font: 700 0.78rem var(--font-cond); letter-spacing: 0.03em; }
 .dl h3 { font-size: 1.08rem; margin: 0 0 2px; }
 .dl p { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
-.dl .btn { white-space: nowrap; }
+.dl p a { white-space: nowrap; }
+.dl .btn { white-space: nowrap; min-width: 14.5rem; justify-content: center; }
 
 /* prev / next */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 3.2rem 0 0; max-width: var(--wide); }
 .pager a { display: grid; grid-template-columns: 8px 1fr; gap: 12px; padding: 14px 16px 14px 0; border: 1px solid var(--rule); border-radius: var(--radius); text-decoration: none; color: var(--ink); overflow: hidden; }
 .pager a:hover { border-color: var(--rule-strong); background: var(--panel); }
-.pager .band { background: var(--c); }
+.pager .band { background: var(--c); margin: -14px 0; }
 .pager small { display: block; color: var(--muted); }
 .pager span.t { font-family: var(--font-cond); font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
 .pager .next { text-align: right; grid-template-columns: 1fr 8px; padding: 14px 0 14px 16px; }
@@ -343,29 +386,38 @@ dialog.lightbox::backdrop { background: rgba(18, 14, 11, 0.88); }
 .faq-list summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); transition: transform 150ms; }
 .faq-list details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
 .faq-list details[open] summary { border-bottom: 1px solid var(--rule); }
+.faq-list summary, details.ja summary { border-radius: 5px; }
+.faq-list details[open] summary, details.ja[open] summary { border-radius: 5px 5px 0 0; }
+.faq-list summary:hover, details.ja summary:hover { background: var(--panel); }
 .faq-list .a { padding: 12px 16px 4px; }
 .faq-group { margin-top: 2rem; }
-.faq-group h2 { display: flex; gap: 10px; align-items: center; margin-top: 0; }
-.faq-group h2 .sw { width: 12px; height: 26px; border-radius: 2px; background: var(--c); }
+/* The heading of a chapter's group on Quick answers, Downloads and Sources: the chapter's colour, then its name. */
+.faq-group h2, h2.group { display: flex; gap: 10px; align-items: center; }
+.faq-group h2 { margin-top: 0; }
+.faq-group h2 .sw, h2.group .sw { flex: none; width: 12px; height: 26px; border-radius: 2px; background: var(--c); }
 
 /* contact */
-.contact-form { display: grid; gap: 18px; max-width: 640px; margin-top: 1rem; }
+.contact-form { display: grid; gap: 18px; max-width: var(--measure); margin-top: 1rem; }
+.contact-form[hidden] { display: none; } /* contact.js hides the form once the message is sent: "display: grid" above would keep it on screen, with its button still reading "Sending" */
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
 .field { display: grid; gap: 6px; }
 .field.wide { grid-column: 1 / -1; }
 .field span { font-weight: 600; font-size: 0.95rem; }
 .field input, .field textarea, .field select {
-  width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 10px 12px;
+  width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--field-rule); border-radius: var(--radius); padding: 10px 12px;
 }
 .field textarea { min-height: 9.5em; resize: vertical; line-height: 1.5; }
-.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 3px rgba(72, 68, 138, 0.18); }
+.field select { min-height: calc(1.6em + 22px); padding-left: 8px; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--link); outline-offset: -1px; border-color: var(--link); box-shadow: 0 0 0 3px rgba(72, 68, 138, 0.18); }
+/* A field that Send found empty or wrong (contact.js marks it): its border says which one, the line beside the button says what is missing. */
+.field [aria-invalid="true"]:not(:focus) { border-color: var(--caution-ink); box-shadow: inset 0 0 0 1px var(--caution-ink); }
 .field .hint { font-weight: 400; color: var(--muted); font-size: 0.86rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .check { display: none; border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 14px; background: var(--panel); font-size: 0.95rem; }
 .has-check .check { display: block; }
 .check-line { margin: 0; }
 .check-state { font-weight: 600; }
-.check[data-state="checking"] .check-state { animation: breathe 2.4s ease-in-out infinite; }
+.check[data-state="checking"] .check-state { animation: breathe 2.4s ease-in-out 2; }
 .check[data-state="passed"] .check-state { color: #2f6b3a; }
 @media (prefers-color-scheme: dark) { .check[data-state="passed"] .check-state { color: #9ad3a6; } }
 @keyframes breathe { 50% { opacity: 0.4; } }
@@ -378,11 +430,13 @@ dialog.lightbox::backdrop { background: rgba(18, 14, 11, 0.88); }
 /* ---------- Home ---------- */
 .home-wrap { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; padding: 40px 0 36px; }
-.hero h1 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); line-height: 1.02; letter-spacing: -0.015em; }
+.hero h1 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
 .hero .lede { font-size: 1.25rem; margin-top: 18px; }
 .codes { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 20px 0 0; }
 .codes li { margin: 0; font-size: 0.88rem; border: 1px solid var(--rule-strong); border-radius: 999px; padding: 3px 11px; color: var(--ink-2); background: var(--paper); }
-.codes b { font-weight: 700; color: var(--ink); }
+.codes b { font-weight: 600; color: var(--ink); }
+.dl { align-items: start; }
+.dl .caution { margin: 0.5rem 0; padding: 8px 12px; font-size: 0.92rem; }
 .hero-photo { margin: 0; position: relative; }
 .hero-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 8px; border: 0; display: block; }
 .hero-photo figcaption { margin-top: 8px; }
@@ -400,23 +454,23 @@ dialog.lightbox::backdrop { background: rgba(18, 14, 11, 0.88); }
 .column .txt { padding: 16px 22px 16px 24px; border: 1px solid var(--rule); border-left: 0; border-radius: 0 4px 4px 0; display: grid; align-content: center; gap: 4px; transition: background 150ms; }
 .column a:hover .txt { background: var(--panel); }
 .column h3 { margin: 0; font-size: 1.45rem; }
-.column p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+.column p { margin: 0; color: var(--ink-2); }
 .column .inside { font-size: 0.88rem; color: var(--muted); }
 
 .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin: 0 0 56px; }
 .home-grid h2 { margin-top: 0; font-size: 1.6rem; }
 .updates { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.updates li { display: grid; grid-template-columns: 6.5em 1fr; gap: 12px; margin: 0; font-size: 0.98rem; }
+.updates li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; margin: 0; font-size: 0.98rem; }
 .updates time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .qa h3 { margin: 1.1rem 0 0.3rem; font-size: 1.15rem; }
 .qa p { margin-bottom: 0.4rem; color: var(--ink-2); }
-details.ja { border: 1px solid var(--rule); border-radius: var(--radius); margin: 0 0 56px; }
+details.ja { border: 1px solid var(--rule); border-radius: var(--radius); margin: 0; }
 details.ja summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
 details.ja .inner { padding: 4px 16px 6px; }
 .donate { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; background: var(--panel); border-radius: 8px; padding: 22px 24px; margin: 0 0 56px; }
 .donate .flag { width: 44px; height: 30px; border-radius: 4px; background: linear-gradient(#0057b7 50%, #ffd700 50%); }
 .donate h2 { margin: 0 0 6px; font-size: 1.45rem; }
-.donate p { margin: 0; }
+.donate p { margin: 0; max-width: 80ch; }
 
 /* ---------- Footer ---------- */
 footer.site { border-top: 1px solid var(--rule); background: var(--panel); margin-top: 20px; }
@@ -435,12 +489,18 @@ footer.site p { margin: 0 0 8px; }
 @media (max-width: 1240px) {
   .shell { grid-template-columns: var(--side) minmax(0, 1fr); }
   .onpage { display: none; }
+  /* Tables in a narrow column: a long heading may wrap instead of setting the column's width, and a table
+     that still scrolls sideways fades out on the side where more of it is (site.js sets more-left and more-right). */
+  thead th, thead th.num { white-space: normal; }
+  .tbl.more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 36px); mask-image: linear-gradient(to left, transparent, #000 36px); }
+  .tbl.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
+  .tbl.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 }
 @media (max-width: 960px) {
   :root { --topbar: 56px; }
   .shell, .shell.no-onpage { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .menu-btn {
-    display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius);
     background: var(--paper); color: var(--ink); font: 600 0.95rem var(--font); cursor: pointer; flex: none;
   }
   .menu-btn .bars { display: grid; gap: 3px; width: 16px; }
@@ -454,31 +514,76 @@ footer.site p { margin: 0 0 8px; }
   }
   body.drawer-open .strata { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax rgba(18, 14, 11, 0.45); }
   body.drawer-open { overflow: hidden; }
+  /* The drawer fills the height of the screen and scrolls inside itself. Without "stretch" a fixed box
+     keeps the height of its content (align-self: start, from the sidebar) and its last links cannot be reached. */
+  .strata { align-self: stretch; overscroll-behavior: contain; }
+  /* Touch layout: navigation and controls are at least 44 px high. */
+  .strata .layer { min-height: 44px; }
+  .strata .sections a { display: flex; align-items: center; min-height: 44px; }
+  .strata .more { grid-template-columns: 1fr 1fr; }
+  .strata .more a { padding: 10px 8px; }
+  .brand { min-height: 44px; }
+  .btn { min-height: 44px; }
+  .ukraine a { position: relative; }
+  .ukraine a::after { content: ""; position: absolute; inset: -13px -6px; } /* a taller area to tap, nothing to see */
   .strata-close { display: inline-flex !important; }
   .toplinks { display: none; }
   .brand-sub { display: none; }
   .search { flex: 1 1 auto; margin-left: auto; }
   .search kbd { display: none; }
+  /* 16 px text keeps iOS from zooming in when the field is tapped; the list of results lines up with
+     the right end of the field, so it cannot run off the screen. */
+  .search input { height: 44px; font-size: 1rem; }
+  .search svg { top: 14px; }
+  .search-results { left: auto; right: 0; }
+  /* A long page name wraps under the result's title: on one line it made the list up to 116 px wider than a phone. */
+  .search-results .r-page { display: inline; white-space: normal; }
   .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 26px; }
   .hero-photo { order: -1; }
   .hero-photo img { aspect-ratio: 16 / 10; }
   .home-grid { grid-template-columns: 1fr; gap: 36px; }
-  footer.site .in { grid-template-columns: 1fr; }
+  .home-grid details.ja { margin-bottom: 0; }
+  footer.site .in { grid-template-columns: 1.3fr 1fr; gap: 22px 18px; }
+  footer.site .in > div:first-child { grid-column: 1 / -1; }
+  footer.site ul { gap: 0; }
+  footer.site li a { display: block; padding: 10px 0; }
+  /* The size in a button's brackets stays in one piece: "(PDF, 132" / "kB)" read as a slip. */
+  .btn .meta { white-space: nowrap; }
+  /* Lists of links that stand alone are far enough apart for a thumb: the chapters on the "not found" page and the
+     chapter links at the top of Quick answers. */
+  .page-notfound main ol li { margin: 0; }
+  .page-notfound main ol a { display: inline-block; padding: 11px 0; }
+  .page-faq .lede + p { line-height: 2; }
+  /* Contact: while a field is in error, the line that says what is missing stands under the top bar. It used to
+     stay beside the Send button, a screen below the field that the focus had just jumped to. */
+  .contact-form:has([aria-invalid="true"]) .status {
+    position: fixed; z-index: 30; top: calc(var(--topbar) + 8px); left: 16px; right: 16px; margin: 0; padding: 10px 14px;
+    background: var(--caution-bg); border: 1px solid var(--caution-rule); border-radius: var(--radius);
+  }
+  html:has(.contact-form [aria-invalid="true"]) { scroll-padding-top: calc(var(--topbar) + 100px); } /* the field that gets the focus stays clear of that line */
+  /* Photo viewer: the three buttons stay at the bottom of the screen whatever the shape of the photo,
+     the photo and its caption fit above them, and the page behind does not scroll. */
+  dialog.lightbox { padding-bottom: 72px; max-height: none; }
+  dialog.lightbox::backdrop { background: rgba(18, 14, 11, 0.94); }
+  .lightbox img { max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+  .lb-bar { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin: 0; }
+  .lb-bar button { min-width: 96px; min-height: 44px; }
 }
 @media (max-width: 640px) {
   body:not(.page-home) .ukraine .long { display: none; }
   body:not(.page-home) .ukraine .short { display: inline; }
   .search-toggle {
-    display: inline-grid; place-items: center; margin-left: auto; width: 40px; height: 38px; border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--rule-strong); border-radius: var(--radius);
     background: var(--paper); color: var(--ink); cursor: pointer; flex: none;
   }
   .search-toggle svg { width: 18px; height: 18px; }
-  .search { display: none; position: absolute; left: 10px; right: 10px; top: 9px; z-index: 5; margin: 0; }
+  .search { display: none; position: absolute; left: 10px; right: 10px; top: 6px; z-index: 5; margin: 0; }
   .topbar.search-open .search { display: flex; gap: 8px; align-items: center; }
   .topbar.search-open .search input { flex: 1 1 auto; }
-  .topbar.search-open .search > svg { top: 11px; }
-  .search-close { display: inline-block; flex: none; height: 38px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: 600 0.92rem var(--font); cursor: pointer; }
-  .search-results { left: 0; right: 0; width: auto; top: calc(100% + 10px); }
+  .topbar.search-open .search > svg { top: 14px; }
+  .topbar.search-open .menu-btn, .topbar.search-open .brand, .topbar.search-open .search-toggle { visibility: hidden; }
+  .search-close { display: inline-block; flex: none; height: 44px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: 600 0.92rem var(--font); cursor: pointer; }
+  .search-results { left: 0; right: 0; width: auto; top: calc(100% + 10px); overscroll-behavior: contain; }
   body { font-size: 1.03rem; }
   .topbar-in { gap: 10px; padding: 0 14px; }
   .brand-name { font-size: 1.05rem; }
@@ -501,8 +606,91 @@ footer.site p { margin: 0 0 8px; }
   .column .inside { display: none; }
   .updates li { grid-template-columns: 1fr; gap: 0; }
   .ukraine p { padding: 6px 14px; }
+  th, td { padding: 8px 9px; }
+  .compare td:nth-child(4) { min-width: 8rem; }
+  /* Video: the play button, the title and the note all fit in the 16:9 frame of a phone. */
+  .video-start { padding: 14px 16px; gap: 4px; align-content: safe end; }
+  .video-start .play { width: 44px; height: 44px; margin-bottom: 6px; }
+  .video-start .play svg { width: 20px; height: 20px; margin-left: 3px; }
+  .video-start .v-title { font-size: 1.12rem; }
+  .video-start .v-note { font-size: 0.8rem; line-height: 1.35; }
+  .viewer-stage button { width: max-content; max-width: calc(100% - 12px); white-space: normal; }
+  .field select { min-height: 48px; }
+  .donate { gap: 14px; padding: 18px 16px; }
+  .donate .flag { width: 36px; height: 24px; }
+  footer.site .in { padding: 26px 16px 36px; }
+  /* The donation link is not cut in two ("Come" / "Back Alive" at 320 px). */
+  .ukraine a { white-space: nowrap; }
+  /* A heading cell does not break inside a Japanese term ("(型" / "式)"). */
+  thead th { word-break: keep-all; }
+  /* The comparison scrolls sideways on a phone (site.js marks it more-left or more-right while it does): the set's
+     name stays in view while the figures pass under it. The fade on the left would wash the names out, so only
+     the right side fades. */
+  .tbl.compare:is(.more-left, .more-right) :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: inset -1px 0 0 var(--rule); }
+  .tbl.compare:is(.more-left, .more-right) thead th:first-child { background: var(--panel); }
+  .tbl.compare:is(.more-left, .more-right) tr.chosen td:first-child { background: var(--pick-bg); box-shadow: inset 4px 0 0 var(--s3), inset -1px 0 0 var(--rule); }
+  .tbl.compare.more-left { -webkit-mask-image: none; mask-image: none; }
+  .tbl.compare.more-left.more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 36px); mask-image: linear-gradient(to left, transparent, #000 36px); }
+  /* One list set in two columns on a wide screen is one list again in one column. */
+  .grid-2:has(> ul + ul) { row-gap: 0; }
+  .grid-2 > ul:not(:last-child) { margin-bottom: 0; }
+  /* Download card: the file type stands beside the heading only, and the text under them has the card's full width
+     (it had 268 of 358 px, and the caution box 24 characters a line at 320 px). */
+  .dl { row-gap: 0; align-items: center; }
+  .dl > div { display: contents; }
+  .dl h3 { grid-column: 2; margin: 0; }
+  .dl p, .dl .caution { grid-column: 1 / -1; }
+  .dl h3 + p { margin-top: 10px; }
+  .dl .btn { margin-top: 12px; }
+  /* 3D viewer: each pair of buttons stands under its word, and the three pairs make one row from 360 px up
+     (they need 294 px, which is what a 360 px screen has; the gap grows to 28 px where there is room). */
+  .viewer-keys { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 12px clamp(6px, calc(50vw - 174px), 28px); }
+  .viewer-keys .keyset { display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 6px; }
+  .viewer-keys .keyset > span { grid-column: 1 / -1; }
+}
+@media (max-width: 359px) {
+  /* The narrowest phones (320 to 359 px). Cells are a little tighter, so that the bass table and the jack table fit
+     without scrolling sideways; the pinned column of the comparison leaves room for one whole column beside it;
+     the viewer's three pairs of buttons need 294 px, so here they make two rows, in line. */
+  th, td { padding: 8px 5px; }
+  .compare td:first-child { min-width: 9rem; }
+  .viewer-keys { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
+}
+@media (max-width: 960px) and (max-height: 560px) and (orientation: landscape) {
+  /* A phone held sideways: title and photo side by side, and the 3D stage and the video fit under the top bar.
+     "Landscape" keeps this away from an upright phone whose window is short: 375 x 553 with the browser's bars showing,
+     where the title and the photo were squeezed side by side too. */
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
+  .hero-photo { order: 0; }
+  .hero-photo img { aspect-ratio: 1 / 1; }
+  /* 54 px less than the screen allows: the row of buttons under the stage is on the screen with the model. */
+  .viewer-stage { max-height: calc(100vh - var(--topbar) - 78px); max-height: calc(100dvh - var(--topbar) - 78px); margin-inline: auto; }
+  .viewer-keys { display: flex; justify-content: center; gap: 8px 20px; }
+  .viewer-keys .keyset { display: inline-flex; gap: 6px; }
+  /* The short donation line here too: the long one takes two of the few lines a sideways phone has. */
+  body:not(.page-home) .ukraine .long { display: none; }
+  body:not(.page-home) .ukraine .short { display: inline; }
+  /* The video keeps 16:9, so its width is what limits its height. */
+  .video { max-width: calc((100vh - var(--topbar) - 24px) * 16 / 9); max-width: calc((100dvh - var(--topbar) - 24px) * 16 / 9); margin-inline: auto; }
+  dialog.lightbox { padding-bottom: 62px; }
+  .lightbox img { max-height: calc(100vh - 118px); max-height: calc(100dvh - 118px); }
+  .lb-bar { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
 }
 .strata-close { display: none; }
+
+/* ---------- 961px and wider: what the review of the merged pages found ---------- */
+@media (min-width: 961px) {
+  /* Two headings left one word alone on their last line: the title of chapter 6 from 1057px ("consumption")
+     and a question on Quick answers ("Hybrid?"). These two break into lines of like length. Not for every
+     heading: the title of chapter 5 would then part "7,000" from "km". */
+  .page-tyres-and-fuel .chapter-head h1, .faq-group .qa h3 { text-wrap: balance; }
+  /* A download button at the end of a list item stands on a line of its own, not after the last word. */
+  li > .btn { display: flex; width: fit-content; margin-top: 0.5rem; }
+  /* Search: the note above the results starts where their titles start, and the result chosen with the
+     arrow keys is a step darker than the one under the mouse. */
+  .search-results .empty:first-child { padding-left: 26px; }
+  .search-results a[aria-selected="true"] { background: var(--panel-2); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -512,4 +700,19 @@ footer.site p { margin: 0 0 8px; }
   .shell { display: block; }
   a { color: inherit; }
   body { font-size: 11pt; }
+  .skip, .anchor, dialog.lightbox { display: none !important; }
+  .shell, .home-wrap { max-width: none; padding: 0; }
+  .content { padding: 0; }
+  /* Nothing scrolls on paper: a table shows all its columns, and a row, a figure or a box is not cut by a page break. */
+  .tbl { overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
+  table { font-size: 9pt; }
+  thead th, thead th.num { white-space: normal; }
+  tr, figure, .inshort, .note, .caution, .dl, .kv, .column li, .column-head { break-inside: avoid; }
+  h1, h2, h3, h4, .column-head { break-after: avoid; }
+  /* A filled button would print as white text on white paper. Both kinds of button print alike. */
+  .btn, .btn.ghost { background: none; color: inherit; border-color: currentColor; }
+  /* The numbered blocks keep their strata colour: several carry light figures. */
+  .chapter-no, .column .bed, .dl .fmt, .faq-group h2 .sw, h2.group .sw, .pick, tr.chosen td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* A source list is of use on paper only with its addresses. */
+  .sources a[href^="http"]::after, .page-sources main a[href^="http"]::after { content: " <" attr(href) ">"; font-size: 0.85em; overflow-wrap: anywhere; }
 }

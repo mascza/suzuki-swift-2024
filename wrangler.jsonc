@@ -19,6 +19,9 @@
   "vars": {
     "CONTACT_FROM": "website@send.zabriskie.fyi"
   },
+  // A deploy never removes a secret. It does remove a value added in the dashboard as type "Text" unless this is set:
+  // without it, a key pasted as Text would work until the next push and then be gone.
+  "keep_vars": true,
   "observability": { "enabled": true },
   // The site's address. www.zabriskie.fyi is sent to https://zabriskie.fyi by a Redirect Rule in the dashboard.
   "routes": [{ "pattern": "zabriskie.fyi", "custom_domain": true }],

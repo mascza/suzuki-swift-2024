@@ -1,23 +1,28 @@
 {
   "domain": "https://zabriskie.fyi",
   "repo": "https://github.com/mascza/suzuki-swift-2024",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "turnstileSiteKey": "0x4AAAAAAGrYzNyeyPRY2T5v",
   "donate_short": "This was a lot of effort to put together. If you appreciate it, please donate to Ukraine's needs through <a href=\"https://savelife.in.ua/\">Come Back Alive (savelife.in.ua)</a>, a very reputable foundation I donate to regularly myself.",
   "donate_long": "These notes, templates and 3D files took a lot of effort to put together. If you appreciate them, please donate to Ukraine's needs through <a href=\"https://savelife.in.ua/\">Come Back Alive (savelife.in.ua)</a>, a very reputable foundation I donate to regularly myself.",
   "footer_about": "Notes, measurements and free templates for the Suzuki Swift sold since December 2023, from one owner's 2025 Swift 1.2 Dualjet Hybrid (EU spec, left-hand drive, built in Japan). Not affiliated with Suzuki or any maker or shop named here.",
-  "footer_licence": "Text, scan, spare-well templates and the adapter ring: CC BY 4.0. Parametric adapter: CC BY-SA 4.0 (peg pockets after zarkov1994's Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use: please credit AQUA. Photos: © the author. DIY at your own risk: disconnect the 12 V battery before working near airbags, seat connectors or speaker wiring.",
+  "footer_licence": "Text, scan, spare-wheel well templates, the adapter ring and its hole-pattern drawing: CC BY 4.0. Parametric adapter: CC BY-SA 4.0 (peg pockets after zarkov1994's Vitara ring). Door templates are traced from AQUA's kit and shared for personal DIY use: please credit AQUA. Photos: © the author. <a href=\"/downloads/#licence\">Licences and credit lines</a>. DIY at your own risk: disconnect the 12 V lead-acid battery before working near airbags, seat connectors or speaker wiring.",
   "codes": [
     "<b>ZCEDS</b> hybrid 2WD",
     "<b>ZDEDS</b> hybrid 4WD",
     "<b>ZCDDS</b> / <b>ZDDDS</b> non-hybrid, Japan",
     "Series <b>UZ</b>",
-    "<b>SWIFT VI (ZC, ZD)</b>, type <b>AOL312</b>",
-    "Suzuki Germany and ADAC: <b>7th generation</b>",
+    "Parts catalogues: <b>SWIFT VI (ZC, ZD)</b>",
+    "Rescue sheet: ID <b>AOL312</b>",
     "Australia: <b>Swift Hybrid</b>",
-    "Japan: <b>スイフト 5代目</b>"
+    "Suzuki Germany and ADAC: <b>7th generation</b>",
+    "Japan: <b lang=\"ja\">スイフト 4代目</b>, also counted <b lang=\"ja\">5代目</b>"
   ],
   "updates": [
+    {
+      "date": "2026-12-12",
+      "text": "Chapters reorganised and checked against the files and the sources; the corrections are in the text. A sixth source tag, O, marks our own measurements. Search finds sections and quick answers."
+    },
     {
       "date": "2026-12-11",
       "text": "The notes moved to zabriskie.fyi and into chapters, with search and a contact form."
@@ -32,58 +37,86 @@
     },
     {
       "date": "2026-12-11",
-      "text": "First notes: speakers, door and spare-well damping templates, the 3D scan and the adapter ring."
+      "text": "First notes: speakers, door and spare-wheel well damping templates, the 3D scan and the adapter ring."
     }
   ],
   "downloads": [
     {
       "file": "files/suzuki-swift-2024-spare-wheel-well-dynamat-templates-v15.pdf",
       "chapter": "spare-wheel-well",
+      "section": "cutplan",
       "home": true,
       "title": "Spare-wheel well templates, v15",
-      "desc": "15 pieces for four 81 × 45 cm Dynamat Xtreme sheets, on 36 A4 pages. Print at 100 %."
+      "desc": "A 36-page PDF of 1:1 templates for damping the well: 15 pieces for four 81 × 45 cm sheets of Dynamat Xtreme.",
+      "caution": "<b>No fit report from the car yet.</b> The outlines are good to about ±5–10 mm: dry-fit the paper in the well before you cut the mat.",
+      "needs": "an A4 printer set to 100 % (actual size) for the 33 tiles on pages 4–36, a ruler for the 100 mm scale bar, a stapler or tape, and scissors.",
+      "licence": "CC BY 4.0"
     },
     {
       "file": "files/suzuki-swift-2024-trunk-spare-wheel-well-scan.glb",
       "chapter": "spare-wheel-well",
+      "section": "scan",
       "home": false,
       "title": "Boot and spare-wheel well, 3D scan",
-      "desc": "Full-resolution Scaniverse LiDAR scan, for making your own templates."
+      "desc": "Scaniverse LiDAR scan of the boot and the well, for measuring or for making your own templates. The same mesh as the lighter copy in the chapter's viewer, with the texture at its full 8192 px.",
+      "caution": "<b>A phone LiDAR scan.</b> The templates drawn from it are good to about ±5–10 mm: check a dimension on your own car before you build on it.",
+      "needs": "a program that opens .glb files (binary glTF).",
+      "licence": "CC BY 4.0"
     },
     {
       "file": "files/suzuki-swift-2024-front-door-damping-templates-v5.pdf",
       "chapter": "door-damping",
+      "section": "check",
       "home": true,
       "title": "Front-door damping templates, v5",
-      "desc": "Both front doors on three 80 × 45 cm sheets, after AQUA's ZCEDS kit. 19 A4 pages."
+      "desc": "A 19-page PDF of 1:1 templates for both front doors, nested for three 800 × 450 mm sheets, after AQUA's pre-cut kit for the ZCEDS/ZDEDS.",
+      "caution": "<b>Traced from photos, with no fit report from a door yet.</b> The scale is good to about −5 % / +3 %: test-fit the paper on the bare panel first. The left-hand-drive door pressing has not been checked.",
+      "needs": "an A4 printer set to 100 % for the 13 template pages (7–19, printed once for both doors), a ruler for the 100 mm scale bar, and a stapler or tape.",
+      "licence": "personal DIY use, with credit to AQUA"
     },
     {
       "file": "files/suzuki-swift-2024-focal-speaker-adapter-ring-h18.stl",
       "chapter": "speakers",
+      "section": "our-ring",
       "home": true,
       "title": "Speaker adapter ring, 18 mm",
-      "desc": "Focal PS 165 FSE, FE or 165 SF on the Suzuki three-hole door pattern. Print two, in ABS, ASA or PC-CF."
+      "desc": "Puts a Focal PS 165 FSE, FE or 165 SF on Suzuki's three-hole door pattern. Print two, one per door.",
+      "caution": "<b>Not test-fitted yet</b> (first print under way, December 2026). Before relying on it, check that the three door holes on your car are 133.4 mm apart, centre to centre.",
+      "needs": "a slicer and a printer for ABS or ASA (ours is printing in PC-CF). Not PLA, which softens in a hot door.",
+      "licence": "CC BY 4.0"
     },
     {
       "file": "files/suzuki-swift-2024-focal-speaker-adapter-v0.scad",
       "chapter": "speakers",
+      "section": "other-rings",
       "home": false,
       "title": "Parametric adapter, OpenSCAD",
-      "desc": "The same hole pattern with Vitara-style pockets over the factory pegs, at any height. Untested."
+      "desc": "The same hole pattern with Vitara-style pockets over the factory pegs, for a ring of another height: any height above 14.5 mm, 20 mm by default.",
+      "caution": "<b>Untested.</b> At the default size the wall between each peg pocket and the bore is 0.55 mm.",
+      "needs": "OpenSCAD, to set the height and export an STL.",
+      "licence": "CC BY-SA 4.0"
     },
     {
       "file": "files/suzuki-swift-2024-focal-speaker-adapter-v0-h20.stl",
       "chapter": "speakers",
+      "section": "other-rings",
       "home": false,
       "title": "Parametric adapter, 20 mm",
-      "desc": "The parametric adapter rendered at its default height."
+      "desc": "The parametric adapter rendered at its default height of 20 mm.",
+      "caution": "<b>Untested.</b> The wall between each peg pocket and the bore is 0.55 mm.",
+      "needs": "a slicer and a printer, with the material as for the 18 mm ring.",
+      "licence": "CC BY-SA 4.0"
     },
     {
       "file": "assets/adapter-pattern.svg",
       "chapter": "speakers",
+      "section": "requirements",
       "home": false,
       "title": "Hole pattern drawing",
-      "desc": "Door holes and Focal holes with their angles, for drawing your own ring."
+      "desc": "Door holes D1 to D3 and Focal holes F1 to F4 with their angles and circle diameters, for drawing your own ring.",
+      "caution": "<b>Not to scale.</b> Take the hole positions from the table in the chapter, not from a print.",
+      "needs": "a web browser or a vector drawing program.",
+      "licence": "CC BY 4.0"
     }
   ],
   "galleries": {
@@ -92,13 +125,13 @@
         "thumb": "assets/trip/trip-01-gravel-track-thumb.jpg",
         "full": "assets/trip/trip-01-gravel-track.jpg",
         "caption": "Gravel track at golden hour",
-        "alt": "2024 Suzuki Swift from behind, parked on a gravel track under trees at golden hour"
+        "alt": "Suzuki Swift 2024+ from behind, parked on a gravel track under trees at golden hour"
       },
       {
         "thumb": "assets/trip/trip-02-roadside-side-view-thumb.jpg",
         "full": "assets/trip/trip-02-roadside-side-view.jpg",
         "caption": "Roadside stop",
-        "alt": "Suzuki Swift 2024 side view, parked on a gravel roadside in front of dense trees"
+        "alt": "Suzuki Swift 2024+ side view, parked on a gravel roadside in front of dense trees"
       },
       {
         "thumb": "assets/trip/trip-03-mirror-mountain-road-thumb.jpg",
@@ -116,7 +149,7 @@
         "thumb": "assets/trip/trip-05-ferry-car-deck-thumb.jpg",
         "full": "assets/trip/trip-05-ferry-car-deck.jpg",
         "caption": "On the ferry's car deck",
-        "alt": "2024 Suzuki Swift on the car deck of a ferry"
+        "alt": "Suzuki Swift 2024+ on the car deck of a ferry"
       },
       {
         "thumb": "assets/trip/trip-06-olive-grove-camp-thumb.jpg",
@@ -150,71 +183,132 @@
       "chapter": "spare-wheel",
       "home": true,
       "q": "Does the 2024 Suzuki Swift come with a spare wheel?",
-      "a": "No. It comes with a tyre repair or inflation kit at most, and Suzuki's EU accessory catalogue for this model lists no spare-wheel kit. The boot still has the well and a threaded hold-down boss, and a 115-wide space saver on a short-offset wheel lies flat in it ([[spare-wheel#fits]])."
+      "a": "No. It comes with a tyre repair or inflation kit at most, and Suzuki's EU accessory catalogue for this model lists no spare-wheel kit ([[spare-wheel#comes-with]]). The boot still has the well and its threaded centre boss, and a 115-wide space saver on a short-offset wheel lies flat in it ([[spare-wheel#fits]])."
+    },
+    {
+      "id": "spare-fit",
+      "chapter": "spare-wheel",
+      "q": "Which spare wheel fits the well of the 2024 Swift?",
+      "a": "A 115-wide space saver (a narrow temporary spare, T115) on a short-offset wheel whose centre disc doesn't stick out beyond the tyre. It lies flat in the well, which is about 110–150 mm deep, so the boot floor board stays flat ([[spare-wheel#fits]]). The exact tyre size and the part number are not confirmed yet. A 16-inch spare is the safe choice for clearing the front brakes on 16-inch cars; the previous Swift's 135/70 R15 has not been checked ([[spare-wheel#hub]])."
+    },
+    {
+      "id": "bolt-pattern",
+      "chapter": "spare-wheel",
+      "q": "What is the wheel bolt pattern of the 2024 Swift?",
+      "a": "4 × 100: four studs on a 100 mm circle, with M12 × 1.25 nuts ([[spare-wheel#hub]]). The 54.1 mm centre bore is previous-generation data and needs confirming."
     },
     {
       "id": "speakers",
       "chapter": "speakers",
       "home": true,
       "q": "Which speakers fit the 2024 Swift front doors without changing the head unit?",
-      "a": "165 mm component sets on an adapter ring. Pioneer lists its 17 cm sets for this car. We chose the Focal PS 165 FSE (54.5 mm deep, 4 Ω). 3 Ω sets are a risk, because the factory head unit's minimum load isn't published ([[speakers#speakers]])."
+      "a": "A 165 mm two-way set (a woofer plus a separate tweeter) on an adapter ring, if it needs no more than about 83 mm of depth in the door, the figure implied by an install at Akaike CCS in Japan ([[speakers#speakers]]). We chose the Focal PS 165 FSE: 4 Ω, 54.5 mm deep, about 72 mm needed in the door ([[speakers#pick]]). 3 Ω sets are a risk: the factory head unit's minimum load is unknown. Pioneer lists inner baffles, resin kits and a tweeter mount kit for this car ([[speakers#factory]])."
+    },
+    {
+      "id": "speaker-size",
+      "chapter": "speakers",
+      "q": "What size of speaker fits the front doors, and how deep can it be?",
+      "a": "A 165 mm two-way set that needs no more than about 83 mm of stack: its mounting depth, plus its height in front of the mounting plane, plus 3 mm clearance at each end ([[speakers#factory]]). The door's depth is not published: the 83 mm is what an install at Akaike CCS in Japan implies, with a 69 mm deep Bewith woofer behind the unmodified door card (the interior trim panel). Measure your own door before you buy ([[speakers#measure]])."
+    },
+    {
+      "id": "amplifier",
+      "chapter": "speakers",
+      "q": "Do the new front speakers need an amplifier?",
+      "a": "No amplifier is planned: the set is chosen to run from the factory 9-inch head unit, with no amplifier and no DSP ([[speakers]]). That makes the load matter: the head unit's minimum rated load is unknown, so we chose a 4 Ω set and treat 3 Ω sets as a risk ([[speakers#pick]]). This is the plan, not yet a result: the adapter ring has not been test-fitted (December 2026)."
     },
     {
       "id": "pattern",
       "chapter": "speakers",
       "q": "What is the Swift's front speaker mounting pattern?",
-      "a": "Three screws at 120° on a Ø154 mm circle, 133.4 mm apart: the pattern Suzuki shares across its models, measured from a Vitara ring (confirm it on your car). Our free adapter ring turns it into Focal's 4 × 90° on Ø155.5 ([[speakers#adapter]])."
+      "a": "Three screws at 120° on a Ø154 mm circle, 133.4 mm apart ([[speakers#factory]]). Suzuki uses one speaker hole position across its cars, according to the baffle maker ES Technical Works. The figures come from a Vitara ring and are not yet measured on a ZCEDS, so check the 133.4 mm on your door. Our adapter ring, not test-fitted yet, turns the pattern into Focal's four fixings at 90° on Ø155.5 ([[speakers#our-ring]])."
     },
     {
       "id": "tweeters",
       "chapter": "speakers",
       "q": "Where are the tweeters?",
-      "a": "On six-speaker cars, in the sail-panel cover on the inside of each door mirror, wired in parallel with the door woofer ([[speakers#factory]])."
+      "a": "On six-speaker cars, in the sail panel (the triangular trim on the cabin side of each door mirror), wired in parallel with the door woofer on the same channel ([[speakers#factory]])."
     },
     {
       "id": "door-material",
       "chapter": "door-damping",
       "q": "How much damping material do the front doors need?",
-      "a": "About 0.81 m² for both doors with our templates: 0.240 m² on the inner panel and 0.166 m² on the outer skin of each door, nested on three 80 × 45 cm sheets ([[door-damping#templates]])."
+      "a": "0.812 m² of mat for both doors with our templates, nested on three 800 × 450 mm sheets ([[door-damping#templates]]). Per door that is 0.240 m² on the inner panel and 0.166 m² on the outer skin. Each door also takes 11 clip rings, about 1 m of foam strip, a sponge collar and two gaskets ([[door-damping#foam]]). The templates are traced from photos and have no fit report from a door yet."
     },
     {
       "id": "well-material",
       "chapter": "spare-wheel-well",
       "home": true,
       "q": "How much Dynamat Xtreme does the spare-wheel well need?",
-      "a": "Four 81 × 45 cm sheets for the walls, the floor and the surrounding shelves: 15 pieces, about 0.94 m², with 1:1 templates ([[spare-wheel-well#cutplan]]). Two sheets cover the walls and shelves only."
+      "a": "Four 81 × 45 cm sheets for the walls, the floor and the surrounding shelves: 15 pieces, about 0.93 m² of the 1.46 m² bought, cut from 1:1 templates ([[spare-wheel-well#cutplan]]). The walls and shelves alone fit on two sheets ([[spare-wheel-well#sheets|sheet by sheet]]). The cut plan has no fit report from the car yet."
     },
     {
       "id": "camping",
       "chapter": "road-trip",
       "q": "How much camping gear fits in a 2024 Suzuki Swift?",
-      "a": "Enough for two. Our whole bedroom (two sleeping bags, a double air mattress, a two-person tent, a hammock) went in the spare-wheel well. The kitchen and food went in two boxes on the boot floor, with a large duffel, two camping chairs and a table behind them, and a cooler in a rear footwell ([[road-trip#packing]])."
+      "a": "Camping gear for two, with everything inside the car ([[road-trip#packing]]). The whole bedroom went in the spare-wheel well: two sleeping bags, an inflatable double mattress, a two-person tent and a hammock. Two boxes with the kitchen and food stood on the boot floor, with a folding table, a large duffel and two camping chairs behind them, and a soft cooler in a rear footwell."
     },
     {
       "id": "tyre-size",
       "chapter": "tyres-and-fuel",
       "q": "Which tyre size for a 2024 Swift with Michelin CrossClimate 3?",
-      "a": "195/55 R16, standard load 87: the CrossClimate 3 isn't made in the placard size 185/55 R16. The car sits about 5.5 mm higher and the speedometer reads about 1.8 % low ([[tyres-and-fuel#size]])."
+      "a": "195/55 R16, standard load 87: the CrossClimate 3 isn't made in the placard size, 185/55 R16 ([[tyres-and-fuel#size]]). Check that the size is allowed where your car is registered. On this size the car sits about 5.5 mm higher, and the speedometer and odometer read about 1.8 % lower than on the placard size."
     },
     {
       "id": "fuel",
       "chapter": "tyres-and-fuel",
       "home": true,
       "q": "What fuel consumption does the 2024 Swift hybrid get in real driving?",
-      "a": "Ours, a 1.2 Dualjet Hybrid with the 5-speed manual, by trip computer: 4.4 L/100 km commuting without A/C, about 4.8 on a 7,000 km road trip fully loaded with A/C on, 5.5 or more at a constant 150 km/h and up, and 3.8 at best over 80 km stretches. The WLTP combined figure is 4.4 ([[tyres-and-fuel#fuel]])."
+      "a": "By trip computer, in our 1.2 Dualjet Hybrid with the 5-speed manual: 4.4 L/100 km commuting without A/C and about 4.8 on the 7,000 km road trip, fully loaded with the A/C on. At a steady 150 km/h and up it is 5.5 or more, and the best over stretches of about 80 km is 3.8 ([[tyres-and-fuel#fuel]]). The WLTP combined figure is 4.4."
+    },
+    {
+      "id": "motorway",
+      "chapter": "tyres-and-fuel",
+      "q": "What is the fuel consumption at motorway speed?",
+      "a": "5.5 L/100 km or more by trip computer, at 150 km/h and more the whole time on a German motorway, in our 1.2 Dualjet Hybrid with the 5-speed manual ([[tyres-and-fuel#fuel]]). Suzuki's WLTP figure for the extra-high phase, up to 131 km/h, is 5.0 ([[tyres-and-fuel#wltp|WLTP figures]])."
     },
     {
       "id": "wax-order",
       "chapter": "paint-and-rust",
       "q": "Damping or cavity wax first?",
-      "a": "Damping first. Cavity wax such as Tectyl ML carries a C9–C11 hydrocarbon solvent that softens butyl, and butyl won't stick to waxed metal ([[paint-and-rust#corrosion]])."
+      "a": "Damping first, cavity wax later ([[paint-and-rust#corrosion]]). Tectyl ML's safety data sheet lists a C9–C11 hydrocarbon solvent, which softens butyl, and butyl won't stick to waxed metal."
     },
     {
       "id": "codes",
       "chapter": "model-codes",
       "q": "What are the model codes of the new Swift?",
-      "a": "ZCEDS (hybrid, 2WD) and ZDEDS (hybrid, 4WD); in Japan also ZCDDS and ZDDDS (non-hybrid). Series UZ, \"SWIFT VI (ZC, ZD)\" in EU parts catalogues, type AOL312 ([[model-codes#markets]])."
+      "a": "ZCEDS (hybrid, 2WD) and ZDEDS (hybrid, 4WD); in Japan also the non-hybrid ZCDDS and ZDDDS ([[model-codes#markets]]). The series is UZ, and EU parts catalogues call the car \"SWIFT VI (ZC, ZD)\". AOL312 is the ID printed on Suzuki's rescue sheet; parts catalogues also print it beside ZCEDS."
+    },
+    {
+      "id": "applies",
+      "chapter": "model-codes",
+      "q": "Do these notes apply to a ZDEDS (4WD), a right-hand-drive car or an Australian Swift Hybrid?",
+      "a": "All three are the model these notes cover, the Swift launched in December 2023: ZDEDS is its hybrid 4WD code, and Australia sells it as the Swift Hybrid, series UZ ([[model-codes#markets]]). The notes come from one left-hand-drive, EU-spec car and do not say what differs on a 4WD or an Australian car. Right-hand drive: the door templates are traced from AQUA's kit for the ZCEDS/ZDEDS, and AQUA's car is a right-hand-drive Japanese ZCEDS; it is the left-hand-drive door pressing that has not been checked ([[door-damping#check]])."
+    },
+    {
+      "id": "generation",
+      "chapter": "model-codes",
+      "q": "Which generation is the 2024 Swift?",
+      "a": "The 4th, 5th, 6th or 7th, depending on who counts: all four numbers mean the same car ([[model-codes#generations]]). Suzuki Germany and ADAC call it the 7th generation."
     }
   ],
-  "donate_mobile": "Appreciate these notes? Please donate to Ukraine's needs through <a href=\"https://savelife.in.ua/\">Come Back Alive</a>."
+  "donate_mobile": "If you appreciate these notes, please donate to Ukraine's needs through <a href=\"https://savelife.in.ua/\">Come Back Alive</a>.",
+  "search_keywords": {
+      "/model-codes/": "ZCEDS ZDEDS ZCDDS ZDDDS UZ AOL312 model code chassis code type code which Swift generation 型式",
+      "/model-codes/#markets": "ZCEDS ZDEDS ZCDDS ZDDDS UZ AOL312 model code chassis code 型式",
+      "/speakers/": "speaker size speaker fit front speakers replacement upgrade スピーカー交換",
+      "/speakers/#speakers": "speaker size comparison which speakers",
+      "/speakers/#factory": "speaker size factory speakers stock speakers",
+      "/speakers/#adapter": "bolt pattern adapter ring baffle spacer STL インナーバッフル",
+      "/spare-wheel/": "spare wheel spare tyre space saver temporary spare スペアタイヤ テンパータイヤ",
+      "/spare-wheel/#fits": "spare wheel size which spare fits spare tyre",
+      "/tyres-and-fuel/": "tyres tires tyre tire all-season tyre size タイヤ",
+      "/model-codes/#generations": "generation which generation 4th 5th 6th 7th seventh generation 4代目 5代目",
+      "/#ja": "日本語 概要 スピーカー スピーカー交換 デッドニング スペアタイヤ テンパータイヤ 燃費 型式 Japanese summary",
+      "/tyres-and-fuel/#clearance": "lift kit suspension lift spacers raise",
+      "/tyres-and-fuel/#fuel": "fuel economy consumption mpg real world 燃費",
+      "/door-damping/": "sound deadening door soundproofing デッドニング ドア",
+      "/spare-wheel-well/": "boot trunk sound deadening soundproofing Dynamat デッドニング",
+      "/downloads/": "download STL PDF GLB files templates license licence",
+      "/contact/": "contact email message report correction"
+  }
 }

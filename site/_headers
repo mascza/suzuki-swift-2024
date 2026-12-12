@@ -2,13 +2,19 @@
 # Nothing loads from other sites, except Cloudflare Turnstile on the contact page and the
 # YouTube video on the door-damping page, which loads only when a visitor presses play.
 # 'wasm-unsafe-eval' lets the 3D viewer start its WebAssembly decoder; it does not allow eval() in scripts.
+# Strict-Transport-Security makes a browser that has been here once use https for a year, for this host only.
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
 
+# Caching. A file kept for a year needs a new address when its content changes: pages add ?v=<hash> to the
+# stylesheet and the scripts, the 3D viewer has its version in its name, and a font file that changes needs a new name.
+# Everything else (pages, images, .glb previews, search.json, downloads) keeps Cloudflare's default: the browser
+# stores it and asks on each use whether it has changed, so it is never out of date.
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/css/*
@@ -17,6 +23,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/vendor/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The OpenSCAD file is plain text; without this it goes out with no type at all.
+/files/*.scad
+  Content-Type: text/plain; charset=utf-8
+
+# The search index is data for the site's own search box, not a page.
+/search.json
+  X-Robots-Tag: noindex
 
 # The workers.dev address is only for previews: keep it out of search engines.
 https://:worker.:account.workers.dev/*

@@ -1,11 +1,21 @@
 <!--meta {
   "slug": "contact", "kind": "page", "nav": "Contact",
   "h1": "Contact",
-  "title": "Contact",
+  "title": "Contact: Suzuki Swift 2024+ workshop notes",
   "description": "Send a correction, a measurement from your own Suzuki Swift 2024+, or a question about these notes.",
-  "lede": "Corrections, measurements from your own Swift (door depth, hole spacing, a spare wheel that fits) and questions are all welcome. Messages go straight to my inbox."
+  "lede": "Corrections, measurements from your own Swift and questions are all welcome. Messages go straight to my inbox."
 } -->
+<div class="note">
+  <p><b>A measurement or fit report</b> is most useful with:</p>
+  <ul>
+    <li><b>The car:</b> its model code and its market, for example ZCEDS, EU, left-hand drive ([[model-codes#markets|codes by market]]).</li>
+    <li><b>Front doors:</b> the depths A and B and the hole spacing C, measured as in [[speakers#measure]].</li>
+    <li><b>A spare wheel:</b> the tyre size, the wheel's offset (ET) and whether it lies flat in the well.</li>
+    <li><b>Credit:</b> whether I may name you on the site.</li>
+  </ul>
+</div>
 <form class="contact-form" action="/api/contact" method="post" data-contact novalidate>
+  <p class="muted small" style="margin:0">Name, email and message are required.</p>
   <div class="fields">
     <label class="field">
       <span>Name</span>
@@ -28,12 +38,13 @@
       <span>Message</span>
       <textarea name="message" rows="7" required maxlength="6000"></textarea>
     </label>
-    <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   </div>
-  <div class="check" data-check data-state="checking">
+  <div class="check" role="group" aria-label="Human check" data-check data-state="checking">
     <p class="check-line">Human check: <span class="check-state" data-check-state>Checking</span></p>
     <div class="captcha" data-turnstile data-sitekey="{{turnstile}}"></div>
   </div>
+  <p class="muted small" style="margin:0">Your message is sent to me by email and is not stored on this site.</p>
   <div class="form-actions">
     <button class="btn" type="submit" data-submit><span data-submit-label>Send message</span></button>
     <p class="status" role="status" aria-live="polite" data-status></p>
@@ -41,5 +52,5 @@
   <noscript><p class="caution">The form needs JavaScript for its human check. You can also <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue on GitHub</a>.</p></noscript>
 </form>
 <p class="done" data-done hidden tabindex="-1">Thank you. Your message is on its way.</p>
-<p class="muted small" style="margin-top:1.6rem">The human check is Cloudflare Turnstile. It usually passes without you doing anything; it shows a box to tick only when it is unsure. Your message is sent by email and not stored on this site. You can also <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue on GitHub</a>.</p>
+<p class="muted small" style="margin-top:1.6rem">The human check is Cloudflare Turnstile. It usually passes without you doing anything; it shows a box to tick only when it is unsure. You can also <a href="https://github.com/mascza/suzuki-swift-2024/issues">open an issue on GitHub</a>.</p>
 <script src="{{v:/assets/js/contact.js}}" defer></script>

@@ -1,19 +1,38 @@
 <!--meta {
   "slug": "home", "kind": "home", "nav": "Overview",
   "h1": "Suzuki Swift 2024+ workshop notes",
-  "title": "Suzuki Swift 2024+ (ZCEDS) DIY notes: speakers, sound damping, spare wheel | zabriskie.fyi",
+  "title": "Suzuki Swift 2024+ (ZCEDS) DIY notes and free templates | zabriskie.fyi",
   "og_title": "Suzuki Swift 2024+ workshop notes (ZCEDS, series UZ)",
-  "description": "One owner's measured notes and free templates for the Suzuki Swift sold since December 2023 (ZCEDS, ZDEDS, series UZ, SWIFT VI): speaker upgrade, door and spare-wheel-well damping, spare wheel, tyres, real-world fuel consumption and a 7,000 km road trip.",
-  "lede": "Measured notes, free templates and 3D files for the Swift sold since December 2023: the speaker upgrade, door and spare-wheel-well damping, a spare that fits the well, and what a 7,000 km road trip taught us about the car.",
+  "description": "One owner's measured notes and free templates for the Suzuki Swift sold since December 2023 (ZCEDS, ZDEDS, series UZ): speakers, damping, spare wheel, fuel.",
+  "lede": "Measured notes, free templates and 3D files for the Swift sold since December 2023: the speaker upgrade, door and spare-wheel well damping, a spare that fits the well, and what a 7,000 km road trip taught us about the car. Work in progress: the chapters say what is done and what is still planned.",
   "images": ["assets/img/hero-1200.jpg"]
 } -->
-<h2>About these notes</h2>
-<p>They come from one owner's 2025 Swift 1.2 Dualjet Hybrid: EU spec, left-hand drive, built in Japan. Each claim says where it comes from, and anything not yet checked on the car is marked as such.</p>
-<p class="legend">Source tags: <span class="tag">M</span> manufacturer document, <span class="tag">R</span> retailer listing, <span class="tag">T</span> magazine or press test, <span class="tag">U</span> owner or shop report, <span class="tag">I</span> our calculation or inference.</p>
-<p>Measured something on your own Swift? Corrections, door depths and spare-wheel fits are welcome through the <a href="/contact/">contact form</a>.</p>
-<details class="ja" lang="ja">
-<summary>日本語の概要</summary>
-<div class="inner">
-<p>2023年12月発売の新型スイフト（5代目、ZCEDS / ZDEDS / ZCDDS / ZDDDS、欧州仕様 1.2 Dualjet Hybrid、シリーズ UZ）のDIY情報です。純正ナビのまま（外部アンプ・DSP なし）フロントスピーカーを Focal PS 165 FSE に交換する計画（スズキ共通の3穴パターン用インナーバッフル STL 付き）、AQUA さんのカット済みデッドニングキットを参考にしたドア用型紙、Dynamat Xtreme によるスペアタイヤハウスの制振（実寸 A4 型紙・3D スキャン）、スペアタイヤ（テンパータイヤ）の候補、燃費の実測値をまとめています。本文は英語ですが、表・型紙・図面はそのまま使えます。きっかけは<a href="https://akaike-ccs.com/swiftzcedsspeaker/">Akaike（akaike-ccs.com）さんの ZCEDS 施工例</a>と <a href="https://www.youtube.com/watch?v=VjIGTGmTsrM">AQUA channel の動画</a>です。</p>
-</div>
-</details>
+<h2 id="about">About these notes</h2>
+<p>They come from one owner's 2025 Swift 1.2 Dualjet Hybrid: EU spec, left-hand drive, built in Japan.</p>
+<p><b>They are a work in progress.</b> The chapters say what is done, what is still planned and what has not been checked on the car yet.</p>
+<p>A tag after a claim says where it comes from. The sources themselves are listed chapter by chapter under <a href="/sources/">Sources</a>.</p>
+{{legend}}
+<p>Corrections and measurements from your own Swift, such as door depths or a spare wheel that fits, are welcome through the <a href="/contact/">contact form</a>. It lists what a report should contain.</p>
+<!--below-->
+<section class="home-grid" id="ja" lang="ja">
+  <div>
+    <h2>日本語の概要</h2>
+    <p>2023年12月発売の新型スイフト（型式 ZCEDS / ZDEDS / ZCDDS / ZDDDS、欧州仕様 1.2 Dualjet Hybrid、シリーズ UZ）のDIY情報です。スズキ公式では4代目、HT51S型から数えると5代目にあたります。</p>
+    <p>純正ナビのまま（外部アンプ・DSP なし）フロントスピーカーを Focal PS 165 FSE に交換する計画（スズキ共通の3穴パターン用インナーバッフルの STL データ付き、実車では未確認）、AQUA さんのカット済みデッドニングキットを参考にしたドア用型紙、Dynamat Xtreme によるスペアタイヤハウスのデッドニング（実寸 A4 型紙・3D スキャン）、スペアタイヤ（テンパータイヤ）の候補、実燃費（燃費計の表示値）をまとめています。</p>
+    <p>欧州仕様・左ハンドルの1台での記録で、作業は進行中です。実施済みの内容と今後の予定は各章に書いてあります。本文は英語ですが、表・型紙・図面は英語が苦手でも読めます。型紙とインナーバッフルは実車での確認がまだです。切る前・取り付ける前に現車で合わせてみてください。</p>
+    <p>きっかけは<a href="https://akaike-ccs.com/swiftzcedsspeaker/">Akaike（akaike-ccs.com）さんの ZCEDS 施工例</a>と <a href="https://www.youtube.com/watch?v=VjIGTGmTsrM">AQUA channel の動画</a>です。</p>
+  </div>
+  <div>
+    <h2>各章の内容</h2>
+    <ol>
+      <li>[[speakers|スピーカー交換]]：純正ナビのまま Focal PS 165 FSE に交換する計画。12セットの比較とインナーバッフルの STL データ。</li>
+      <li>[[door-damping|フロントドアのデッドニング]]：AQUA さんのキットを参考にした両ドア分の実寸型紙と作業手順。</li>
+      <li>[[spare-wheel-well|スペアタイヤハウスのデッドニング]]：Dynamat Xtreme 4枚・15ピースの実寸 A4 型紙と 3D スキャン。</li>
+      <li>[[spare-wheel|スペアタイヤ]]：欧州仕様にスペアタイヤの設定はなし。115幅（T115）のテンパータイヤが平らに収まります（正確なサイズと品番は未確定）。</li>
+      <li>[[road-trip|ロードトリップ]]：キャンプ道具を積んで2人で 7,000 km。積載、非常用キット、ルートと写真。</li>
+      <li>[[tyres-and-fuel|タイヤと燃費]]：Michelin CrossClimate 3（195/55 R16）と実燃費（燃費計の表示値）。</li>
+      <li>[[paint-and-rust|塗装・防錆・ロードノイズ]]：飛び石傷のタッチアップ、デッドニングと防錆ワックスの順序。</li>
+      <li>[[model-codes|このスイフトの名称と型式]]：日本・欧州・オーストラリアでの呼び方と、先代（2017〜2023年）との見分け方。</li>
+    </ol>
+  </div>
+</section>

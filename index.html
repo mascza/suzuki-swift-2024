@@ -2,17 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Moved to zabriskie.fyi</title>
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suzuki Swift 2024+ workshop notes: moved to zabriskie.fyi</title>
 <link rel="canonical" href="https://zabriskie.fyi/">
-<meta http-equiv="refresh" content="2;url=https://zabriskie.fyi/">
 <script>
-  // The notes moved from mascza.github.io/suzuki-swift-2024/ to zabriskie.fyi. Keep the path and the #section.
-  var p = location.pathname.replace(/^\/suzuki-swift-2024/, '') || '/';
-  location.replace('https://zabriskie.fyi' + p + location.search + location.hash);
+  // The notes moved from mascza.github.io/suzuki-swift-2024/ to zabriskie.fyi. An old link keeps its path and its #section:
+  // zabriskie.fyi/#adapter then goes on to /speakers/#adapter (the list of old sections is in site/assets/js/site.js).
+  var path = location.pathname.replace(/^\/suzuki-swift-2024/, '').replace(/\/(index|404)\.html$/, '/') || '/';
+  location.replace('https://zabriskie.fyi' + path + location.search + location.hash);
+  // The refresh tag below knows only the home page. A browser that runs this script must not read it, or it could
+  // overtake the line above. So the script opens a comment here, which ends after the tag.
+  document.write('<!' + '--');
 </script>
+<meta http-equiv="refresh" content="0; url=https://zabriskie.fyi/">
+<!-- The tag above is for readers and crawlers that run no script. Google reads a refresh after 0 seconds as a permanent redirect and a delayed one as a temporary redirect. -->
 </head>
 <body>
-<p>These notes moved to <a href="https://zabriskie.fyi/">zabriskie.fyi</a>.</p>
+<p>The Suzuki Swift 2024+ workshop notes moved to <a href="https://zabriskie.fyi/">zabriskie.fyi</a>.</p>
 </body>
 </html>
