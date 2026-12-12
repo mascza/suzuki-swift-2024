@@ -21,6 +21,10 @@
   "updates": [
     {
       "date": "2026-12-12",
+      "text": "[[why-this-car|Why this car]], a new first chapter: what mass costs in road tax, fuel and safety, and lifecycle CO₂ against hybrids and electric cars, with two charts and the points where the data disagree with us. The [[tyres-and-fuel#compare|tyre comparison]] now puts the CrossClimate 3 beside the Pirelli, Continental and Vredestein. A seventh source tag, S, marks studies and official sources."
+    },
+    {
+      "date": "2026-12-12",
       "text": "Chapters reorganised and checked against the files and the sources; the corrections are in the text. A sixth source tag, O, marks our own measurements. Search finds sections and quick answers."
     },
     {
@@ -29,11 +33,11 @@
     },
     {
       "date": "2026-12-11",
-      "text": "Road-trip photos ([[road-trip#photos|chapter 5]]) and real-world fuel consumption ([[tyres-and-fuel#fuel|chapter 6]])."
+      "text": "Road-trip photos ([[road-trip#photos]]) and real-world fuel consumption ([[tyres-and-fuel#fuel]])."
     },
     {
       "date": "2026-12-11",
-      "text": "Spare wheel: a 115-wide space saver on a short-offset wheel lies flat in the well ([[spare-wheel#fits|chapter 4]]). Exact size to follow."
+      "text": "Spare wheel: a 115-wide space saver on a short-offset wheel lies flat in the well ([[spare-wheel#fits]]). Exact size to follow."
     },
     {
       "date": "2026-12-11",
@@ -179,6 +183,25 @@
   },
   "faq": [
     {
+      "id": "why-swift",
+      "chapter": "why-this-car",
+      "home": true,
+      "q": "Why choose a light car like the Swift?",
+      "a": "Mass drives most running costs and risks. The Swift weighs 994 kg ready to drive; the average new car in the EU weighed 1,554 kg in 2024. In Noord-Holland it pays €368 a year in road tax instead of about €1,010, uses less fuel, and puts other road users at less risk in a crash ([[why-this-car#mass]])."
+    },
+    {
+      "id": "road-tax",
+      "chapter": "why-this-car",
+      "q": "How much road tax does a 2024 Suzuki Swift pay in the Netherlands?",
+      "a": "€368 a year in Noord-Holland at the 2026 rates, for the 1.2 manual with front-wheel drive (994 kg ready to drive). The tax depends on mass and province; electric cars pay 70 % of the petrol rate until 2028 and the full rate from 2030 ([[why-this-car#tax]])."
+    },
+    {
+      "id": "ev-co2",
+      "chapter": "why-this-car",
+      "q": "Is the Swift cleaner than an electric car over its life?",
+      "a": "No. By our estimate with the method of the ICCT, the Swift emits about 160 g CO₂e/km over its life, against 63 for an average European electric car on the expected electricity mix, and about 100 if the grid stayed as it was in 2023. It beats an average petrol car (235) and a hybrid (188) ([[why-this-car#co2]])."
+    },
+    {
       "id": "spare",
       "chapter": "spare-wheel",
       "home": true,
@@ -248,6 +271,12 @@
       "a": "Camping gear for two, with everything inside the car ([[road-trip#packing]]). The whole bedroom went in the spare-wheel well: two sleeping bags, an inflatable double mattress, a two-person tent and a hammock. Two boxes with the kitchen and food stood on the boot floor, with a folding table, a large duffel and two camping chairs behind them, and a soft cooler in a rear footwell."
     },
     {
+      "id": "all-season",
+      "chapter": "tyres-and-fuel",
+      "q": "Which all-season tyres for the 2024 Swift?",
+      "a": "For most drivers the Pirelli Cinturato All Season SF3 or the Continental AllSeasonContact 2; the Vredestein Quatrac if snow hardly matters. We took the Michelin CrossClimate 3, the best in snow. Replace budget all-season tyres: ADAC rated the Mastersteel All Weather 2 \"poor\" in 2026 ([[tyres-and-fuel#compare]])."
+    },
+    {
       "id": "tyre-size",
       "chapter": "tyres-and-fuel",
       "q": "Which tyre size for a 2024 Swift with Michelin CrossClimate 3?",
@@ -293,22 +322,28 @@
   ],
   "donate_mobile": "If you appreciate these notes, please donate to Ukraine's needs through <a href=\"https://savelife.in.ua/\">Come Back Alive</a>.",
   "search_keywords": {
-      "/model-codes/": "ZCEDS ZDEDS ZCDDS ZDDDS UZ AOL312 model code chassis code type code which Swift generation 型式",
-      "/model-codes/#markets": "ZCEDS ZDEDS ZCDDS ZDDDS UZ AOL312 model code chassis code 型式",
-      "/speakers/": "speaker size speaker fit front speakers replacement upgrade スピーカー交換",
-      "/speakers/#speakers": "speaker size comparison which speakers",
-      "/speakers/#factory": "speaker size factory speakers stock speakers",
-      "/speakers/#adapter": "bolt pattern adapter ring baffle spacer STL インナーバッフル",
-      "/spare-wheel/": "spare wheel spare tyre space saver temporary spare スペアタイヤ テンパータイヤ",
-      "/spare-wheel/#fits": "spare wheel size which spare fits spare tyre",
-      "/tyres-and-fuel/": "tyres tires tyre tire all-season tyre size タイヤ",
-      "/model-codes/#generations": "generation which generation 4th 5th 6th 7th seventh generation 4代目 5代目",
-      "/#ja": "日本語 概要 スピーカー スピーカー交換 デッドニング スペアタイヤ テンパータイヤ 燃費 型式 Japanese summary",
-      "/tyres-and-fuel/#clearance": "lift kit suspension lift spacers raise",
-      "/tyres-and-fuel/#fuel": "fuel economy consumption mpg real world 燃費",
-      "/door-damping/": "sound deadening door soundproofing デッドニング ドア",
-      "/spare-wheel-well/": "boot trunk sound deadening soundproofing Dynamat デッドニング",
-      "/downloads/": "download STL PDF GLB files templates license licence",
-      "/contact/": "contact email message report correction"
+    "/model-codes/": "ZCEDS ZDEDS ZCDDS ZDDDS UZ AOL312 model code chassis code type code which Swift generation 型式",
+    "/model-codes/#markets": "ZCEDS ZDEDS ZCDDS ZDDDS UZ AOL312 model code chassis code 型式",
+    "/speakers/": "speaker size speaker fit front speakers replacement upgrade スピーカー交換",
+    "/speakers/#speakers": "speaker size comparison which speakers",
+    "/speakers/#factory": "speaker size factory speakers stock speakers",
+    "/speakers/#adapter": "bolt pattern adapter ring baffle spacer STL インナーバッフル",
+    "/spare-wheel/": "spare wheel spare tyre space saver temporary spare スペアタイヤ テンパータイヤ",
+    "/spare-wheel/#fits": "spare wheel size which spare fits spare tyre",
+    "/tyres-and-fuel/": "tyres tires tyre tire all-season tyre size タイヤ",
+    "/model-codes/#generations": "generation which generation 4th 5th 6th 7th seventh generation 4代目 5代目",
+    "/#ja": "日本語 概要 スピーカー スピーカー交換 デッドニング スペアタイヤ テンパータイヤ 燃費 型式 Japanese summary",
+    "/tyres-and-fuel/#clearance": "lift kit suspension lift spacers raise",
+    "/tyres-and-fuel/#fuel": "fuel economy consumption mpg real world 燃費",
+    "/door-damping/": "sound deadening door soundproofing デッドニング ドア",
+    "/spare-wheel-well/": "boot trunk sound deadening soundproofing Dynamat デッドニング",
+    "/downloads/": "download STL PDF GLB files templates license licence",
+    "/contact/": "contact email message report correction",
+    "/why-this-car/": "why Swift light car small car weight mass kerb weight SUV electric car EV road tax MRB wegenbelasting lifecycle CO2 LCA kei 軽自動車 自動車税",
+    "/why-this-car/#tax": "road tax MRB motorrijtuigenbelasting wegenbelasting Noord-Holland Amsterdam weight class massa rijklaar 自動車税",
+    "/why-this-car/#co2": "lifecycle CO2 LCA carbon footprint electric car EV battery ICCT emissions",
+    "/tyres-and-fuel/#compare": "all season all-weather allwetter ganzjahresreifen 4 seasons CrossClimate Pirelli Cinturato Continental AllSeasonContact Vredestein Quatrac tyre test オールシーズンタイヤ",
+    "/tyres-and-fuel/#budget": "budget tyres cheap tyres Mastersteel Fortuna ADAC test",
+    "/tyres-and-fuel/#tyres": "all season all-weather allwetter ganzjahresreifen which all-season tyres best all season tyre"
   }
 }

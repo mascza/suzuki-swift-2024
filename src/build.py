@@ -16,8 +16,10 @@ Shorthands that the build expands inside a page:
     {{model:assets/x.glb|Title|alt text|camera orbit}}   3D viewer, loaded on request
     {{youtube:ID|start seconds|title|note}}              video, loaded on request
     {{gallery:trip}}                    photo gallery from site.json
+    {{chart:road-tax}}                  a chart from charts.json, drawn by charts.py, with its table of numbers
     {{legend}}                          the list of source tags
 Only <h2 id="..."> headings are numbered and listed under "On this page".
+A chapter's colour is its "stratum" (--s1 to --s9 in site.css), else its number: a chapter keeps its colour when a new one goes in front.
 <figure class="fig"> captions get "Fig. N.k".
 """
 import hashlib
@@ -28,14 +30,17 @@ import re
 import sys
 from datetime import date
 
+import charts
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 SITE = os.path.join(REPO, 'site')
 CFG = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
+CHARTS = json.load(open(os.path.join(ROOT, 'charts.json'), encoding='utf-8'))
 DOMAIN = CFG['domain'].rstrip('/')
 TAGS = {
     'M': 'Manufacturer document', 'R': 'Retailer listing', 'T': 'Magazine or press test',
-    'U': 'Report by another owner or a shop', 'O': 'Our own measurement or observation on this car',
+    'S': 'Study or official source', 'U': 'Report by another owner or a shop', 'O': 'Our own measurement or observation on this car',
     'I': 'Our calculation or inference',
 }
 # The letters as a character class for the patterns below: a tag added to TAGS is then expanded everywhere.
@@ -57,6 +62,9 @@ SEARCH_SYNONYMS = [
     (r'165 mm', '6.5 inch 16.5 cm 17 cm'),
     (r'\bcolour', 'color'),
     (r'aluminium', 'aluminum'),
+    (r'road tax', 'MRB motorrijtuigenbelasting wegenbelasting vehicle tax 自動車税'),
+    (r'electric cars?|\bEVs?\b', 'electric vehicle BEV 電気自動車'),
+    (r'all-season', 'all season all-weather allwetter ganzjahresreifen オールシーズンタイヤ'),
 ]
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -112,8 +120,13 @@ def url_of(page):
     return f"/{page['slug']}/"
 
 
+def stratum(page):
+    """The colour of a chapter: its "stratum" if it has one, else its number."""
+    return page.get('stratum') or page.get('num')
+
+
 def color_vars(page):
-    n = page.get('num')
+    n = stratum(page)
     if not n:
         return ''
     return f'--c: var(--s{n}); --ci: var(--s{n}-ink);'
@@ -214,7 +227,7 @@ def mark_japanese(markup):
 
 # A number stays on one line with its unit, a tyre width with its rim, "section" with its number, a part number
 # or a model code with its hyphens (UD-K536, 89913-53RV2-000, 5AA-ZCEDS), and a span of years (2017–2023).
-UNITS = r'mm|cm|km/h|km/L|km|m²|m|kg|g|Ω|dB|kHz|Hz|L/100 km|L|%|°C|V|W|Ah|Nm|bar|px|kB|MB|mpg'
+UNITS = r'mm|cm|km/h|km/L|kWh/100 km|kWh|kg/kWh|km|m²|m|kg|g/km|g|t|Ω|dB|kHz|Hz|L/100 km|L|%|°C|V|W|Ah|Nm|bar|px|kB|MB|mpg'
 TOGETHER = re.compile(
     r'(?<![\w.,/-])(?:'
     r'Ø?\d[\d.,]*(?:[–/]\d[\d.,]*)? (?:' + UNITS + r')(?![\w/²])'
@@ -248,6 +261,7 @@ def keep_together(markup):
 
 # ---------------------------------------------------------------- shorthands
 def expand(page, body):
+    body = re.sub(r'\{\{chart:([a-z0-9-]+)\}\}', lambda m: charts.render(m.group(1), CHARTS), body)
     body = body.replace('{{turnstile}}', CFG['turnstileSiteKey'])
     body = re.sub(r'\{\{v:([^}]+)\}\}', lambda m: f'{m.group(1)}?v={file_hash(m.group(1))}', body)
 
@@ -571,7 +585,7 @@ def pager(page):
 
 
 def footer():
-    strata = ''.join(f'<i style="background:var(--s{i})"></i>' for i in range(1, 9))
+    strata = ''.join(f'<i style="background:var(--s{stratum(c)})"></i>' for c in CHAPTERS)
     chapters = ''.join(f'<li><a href="{url_of(c)}">{c["num"]}. {esc(c["nav"])}</a></li>' for c in CHAPTERS)
     return f'''<footer class="site">
   <div class="footer-strata" aria-hidden="true">{strata}</div>
@@ -687,7 +701,7 @@ def render_home(page):
       <source media="(max-width: 960px)" srcset="/assets/img/hero-wide-800.jpg 800w, /assets/img/hero-wide-1200.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 32px), calc(100vw - 40px)" width="1200" height="750">
       <img src="/assets/img/hero-1200.jpg" srcset="/assets/img/hero-700.jpg 700w, /assets/img/hero-800.jpg 800w, /assets/img/hero-1200.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 960px) calc(100vw - 40px), (max-width: 1440px) calc(42.5vw - 41px), 572px" width="1200" height="1380" alt="The author's 2025 Suzuki Swift 1.2 Dualjet Hybrid from behind, parked on a gravel track under trees at golden hour" fetchpriority="high">
     </picture>
-    <figcaption>The car these notes come from: a 2025 Swift 1.2 Dualjet Hybrid, EU spec, on the road trip of chapter 5.</figcaption>
+    <figcaption>The car these notes come from: a 2025 Swift 1.2 Dualjet Hybrid, EU spec, on the road trip of chapter {BY_SLUG["road-trip"]["num"]}.</figcaption>
   </figure>
 </section>
 <section aria-labelledby="col-h">
@@ -796,7 +810,8 @@ for p in PAGES:
         p['body'] = p['body'].replace('{{faq}}', faq_body())
 # ---------------------------------------------------------------- search index
 def plain(s):
-    s = re.sub(r'<(script|style|noscript)[^>]*>.*?</\1>', ' ', s, flags=re.S)
+    s = re.sub(r'<(script|style|noscript|svg)[^>]*>.*?</\1>', ' ', s, flags=re.S)
+    s = re.sub(r'<details class="chart-data">.*?</details>', ' ', s, flags=re.S)
     s = re.sub(r'<(p|div|span)\b[^>]*\shidden\b[^>]*>.*?</\1>', ' ', s, flags=re.S)
     s = re.sub(r'<section class="sources">.*?</section>', ' ', s, flags=re.S)
     s = re.sub(r'<p class="legend">.*?</p>', ' ', s, flags=re.S)
@@ -841,7 +856,7 @@ def search_index():
         if p['slug'] in ('404',):
             continue
         base = url_of(p)
-        c = p.get('num') or 0
+        c = stratum(p) or 0
         label = p['nav'] if p['slug'] != 'home' else 'Overview'
         body = expand(p, p['body'])
         if p['slug'] == 'home':
@@ -872,7 +887,7 @@ def search_index():
                 add(f'{base}#{m3.group(1)}', t3, f'{label}, {h2_title}', c, plain(sub[m3.end():]))
             add(f'{base}#{m.group(1)}', h2_title, label, c, plain(subs[0] + ' ' + '. '.join(sub_titles)))
     for q in CFG['faq']:
-        add(f'/faq/#{q["id"]}', q['q'], 'Quick answers', BY_SLUG[q['chapter']]['num'], plain(expand_inline(q['a'])))
+        add(f'/faq/#{q["id"]}', q['q'], 'Quick answers', stratum(BY_SLUG[q['chapter']]), plain(expand_inline(q['a'])))
     return idx
 
 

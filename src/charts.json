@@ -1,0 +1,350 @@
+{
+ "road-tax": {
+  "kind": "tax-by-mass",
+  "title": "Road tax a year by mass ready to drive, Noord-Holland, 2026",
+  "desc": "Two lines rising from 600 to 2,500 kg. Petrol car: €132 a year at 600 kg to €1,980 at 2,500 kg. Electric car in 2026 to 2028: 70 % of that. Our Swift, 994 kg: €368. Average new car in the EU, 1,554 kg: €1,012. Tesla Model Y, 1,997 kg: €1,008 now, €1,440 from 2030.",
+  "caption": "Road tax a year against mass ready to drive (<i>massa rijklaar</i>), at the 2026 rates of Noord-Holland, the province of Amsterdam. The tax steps every 100 kg. Electric cars pay the petrol rate from 2030. {{I}}",
+  "table_summary": "The numbers, per 100 kg class",
+  "table_label": "Road tax a year by mass class, Noord-Holland 2026",
+  "x": {
+   "min": 500,
+   "max": 2500,
+   "ticks": [
+    500,
+    1000,
+    1500,
+    2000,
+    2500
+   ],
+   "title": "Mass ready to drive, kg"
+  },
+  "y": {
+   "min": 0,
+   "max": 2000,
+   "ticks": [
+    0,
+    500,
+    1000,
+    1500,
+    2000
+   ]
+  },
+  "series": [
+   {
+    "key": "petrol",
+    "css": "petrol",
+    "label": [
+     "Petrol car",
+     "(electric from 2030)"
+    ],
+    "short": "petrol car"
+   },
+   {
+    "key": "ev",
+    "css": "electric",
+    "label": [
+     "Electric car,",
+     "2026–2028"
+    ],
+    "short": "electric car, 2026–2028"
+   }
+  ],
+  "rows": [
+   {
+    "kg": 600,
+    "petrol": 132,
+    "ev": 92
+   },
+   {
+    "kg": 700,
+    "petrol": 172,
+    "ev": 120
+   },
+   {
+    "kg": 800,
+    "petrol": 212,
+    "ev": 148
+   },
+   {
+    "kg": 900,
+    "petrol": 280,
+    "ev": 196
+   },
+   {
+    "kg": 1000,
+    "petrol": 368,
+    "ev": 256
+   },
+   {
+    "kg": 1100,
+    "petrol": 476,
+    "ev": 332
+   },
+   {
+    "kg": 1200,
+    "petrol": 580,
+    "ev": 408
+   },
+   {
+    "kg": 1300,
+    "petrol": 688,
+    "ev": 480
+   },
+   {
+    "kg": 1400,
+    "petrol": 796,
+    "ev": 556
+   },
+   {
+    "kg": 1500,
+    "petrol": 904,
+    "ev": 632
+   },
+   {
+    "kg": 1600,
+    "petrol": 1012,
+    "ev": 708
+   },
+   {
+    "kg": 1700,
+    "petrol": 1120,
+    "ev": 784
+   },
+   {
+    "kg": 1800,
+    "petrol": 1228,
+    "ev": 856
+   },
+   {
+    "kg": 1900,
+    "petrol": 1332,
+    "ev": 932
+   },
+   {
+    "kg": 2000,
+    "petrol": 1440,
+    "ev": 1008
+   },
+   {
+    "kg": 2100,
+    "petrol": 1548,
+    "ev": 1084
+   },
+   {
+    "kg": 2200,
+    "petrol": 1656,
+    "ev": 1160
+   },
+   {
+    "kg": 2300,
+    "petrol": 1764,
+    "ev": 1236
+   },
+   {
+    "kg": 2400,
+    "petrol": 1872,
+    "ev": 1308
+   },
+   {
+    "kg": 2500,
+    "petrol": 1980,
+    "ev": 1384
+   }
+  ],
+  "points": [
+   {
+    "series": "petrol",
+    "kg": 994,
+    "value": 368,
+    "wide": {
+     "lines": [
+      "Our Swift",
+      "994 kg, €368"
+     ],
+     "dx": -12,
+     "dy": -22,
+     "anchor": "end"
+    },
+    "narrow": {
+     "lines": [
+      "Our Swift",
+      "€368"
+     ],
+     "dx": -10,
+     "dy": -20,
+     "anchor": "end"
+    }
+   },
+   {
+    "series": "petrol",
+    "kg": 1554,
+    "value": 1012,
+    "wide": {
+     "lines": [
+      "Average new car, EU 2024",
+      "1,554 kg, €1,012"
+     ],
+     "dx": -12,
+     "dy": -22,
+     "anchor": "end"
+    },
+    "narrow": {
+     "lines": [
+      "EU average",
+      "€1,012"
+     ],
+     "dx": -10,
+     "dy": -20,
+     "anchor": "end"
+    }
+   },
+   {
+    "series": "electric",
+    "kg": 1997,
+    "value": 1008,
+    "wide": {
+     "lines": [
+      "Tesla Model Y",
+      "1,997 kg, €1,008"
+     ],
+     "dx": 12,
+     "dy": 22,
+     "anchor": "start"
+    },
+    "narrow": {
+     "lines": [
+      "Model Y",
+      "€1,008"
+     ],
+     "dx": 10,
+     "dy": 20,
+     "anchor": "start"
+    }
+   },
+   {
+    "series": "petrol",
+    "kg": 1997,
+    "value": 1440,
+    "hollow": true,
+    "from": {
+     "kg": 1997,
+     "value": 1008
+    },
+    "wide": {
+     "lines": [
+      "€1,440 from 2030"
+     ],
+     "dx": -12,
+     "dy": -8,
+     "anchor": "end",
+     "bold": false
+    },
+    "narrow": {
+     "lines": [
+      "€1,440 from 2030"
+     ],
+     "dx": -10,
+     "dy": -8,
+     "anchor": "end",
+     "bold": false
+    }
+   }
+  ]
+ },
+ "lifecycle": {
+  "kind": "stacked-bars",
+  "title": "Greenhouse gases over a car’s life, grams CO2 equivalent per km",
+  "desc": "Horizontal bars, split into making the car and driving it. Petrol car 235, hybrid car 188, our Swift about 160, electric car on the 2023 grid about 100, electric car on the expected grid 63 grams per km, over 240,000 km.",
+  "caption": "Greenhouse gases over a car’s life, per km. Medium-size cars sold in the EU in 2025 (ICCT 2025), and our estimate for the Swift with the same method. Expected grid: the electricity mix expected for 2025–2044. 2023 grid: if it stayed as it was in 2023. {{I}}",
+  "table_summary": "The numbers behind the bars",
+  "table_label": "Greenhouse gases over a car’s life, g CO2e per km",
+  "x": {
+   "max": 250,
+   "ticks": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250
+   ],
+   "ticks_narrow": [
+    0,
+    100,
+    200
+   ],
+   "title": "g CO₂e per km, over 240,000 km and 20 years"
+  },
+  "parts": [
+   {
+    "key": "prod",
+    "css": "prod",
+    "label": "Making the car and its battery",
+    "short": "making the car"
+   },
+   {
+    "key": "run",
+    "css": "run",
+    "label": "Driving: fuel or electricity, and maintenance",
+    "short": "driving and maintenance"
+   }
+  ],
+  "bars": [
+   {
+    "key": "petrol",
+    "label": "Petrol car",
+    "src": "ICCT 2025",
+    "prod": 30.0,
+    "run": 205.0,
+    "total": 235,
+    "shown": "235",
+    "life_t": 56.4,
+    "ours": false
+   },
+   {
+    "key": "hybrid",
+    "label": "Hybrid car",
+    "src": "ICCT 2025 (Toyota Corolla)",
+    "prod": 30.0,
+    "run": 158.0,
+    "total": 188,
+    "shown": "188",
+    "life_t": 45.1,
+    "ours": false
+   },
+   {
+    "key": "swift",
+    "label": "Our Swift (estimate)",
+    "src": "our estimate, ICCT method",
+    "prod": 21.3,
+    "run": 141.2,
+    "total": 162.5,
+    "shown": "≈ 160",
+    "life_t": 39.0,
+    "ours": true
+   },
+   {
+    "key": "bev_2023",
+    "label": "Electric car, 2023 grid",
+    "src": "ICCT inputs, our calculation",
+    "prod": 43.3,
+    "run": 56.5,
+    "total": 99.8,
+    "shown": "≈ 100",
+    "life_t": 24.0,
+    "ours": false
+   },
+   {
+    "key": "bev",
+    "label": "Electric car, expected grid",
+    "src": "ICCT 2025",
+    "prod": 43.3,
+    "run": 19.7,
+    "total": 63,
+    "shown": "63",
+    "life_t": 15.1,
+    "ours": false
+   }
+  ]
+ }
+}

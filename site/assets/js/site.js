@@ -718,6 +718,107 @@
     });
   }
 
+  /* ---------- Charts: a readout of the values under the pointer, or stepped through with the arrow keys.
+     Every value is also in the table under the chart, so the readout only adds convenience. ---------- */
+  Array.prototype.forEach.call(doc.querySelectorAll('.chart[data-chart]'), function (wrap) {
+    var tip = doc.createElement('div');
+    tip.className = 'chart-tip';
+    tip.hidden = true;
+    tip.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(tip);
+    var cur = -1;
+    function shown() {
+      var svgs = wrap.querySelectorAll('svg[data-items]');
+      for (var i = 0; i < svgs.length; i++) if (svgs[i].getBoundingClientRect().width > 0) return svgs[i];
+      return null;
+    }
+    function itemsOf(svg) {
+      if (!svg.chartItems) svg.chartItems = JSON.parse(svg.getAttribute('data-items'));
+      return svg.chartItems;
+    }
+    function mark(svg, i) {
+      Array.prototype.forEach.call(svg.querySelectorAll('[data-i]'), function (el) { el.classList.toggle('on', +el.getAttribute('data-i') === i); });
+      svg.classList.toggle('hovering', i >= 0);
+    }
+    function show(svg, i) {
+      var it = itemsOf(svg)[i];
+      if (!it) return;
+      cur = i;
+      var line = svg.querySelector('.xhair');
+      if (line) { line.setAttribute('x1', it.x); line.setAttribute('x2', it.x); line.classList.add('on'); }
+      mark(svg, i);
+      /* values lead, names follow; text goes in as text */
+      tip.textContent = '';
+      it.lines.forEach(function (l, k) {
+        var row = doc.createElement('div');
+        if (k === 0) row.className = 'head';
+        var b = doc.createElement('b');
+        b.textContent = l[0];
+        row.appendChild(b);
+        row.appendChild(doc.createTextNode(' ' + l[1]));
+        tip.appendChild(row);
+      });
+      tip.hidden = false;
+      var m = svg.getScreenCTM();
+      if (!m) return;
+      var box = wrap.getBoundingClientRect();
+      var px = m.a * it.x + m.c * it.y + m.e - box.left, py = m.b * it.x + m.d * it.y + m.f - box.top;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = px + 14;
+      if (left + w > box.width) left = Math.max(0, px - 14 - w);
+      var top = py - h - 12;
+      if (top < 0) top = py + 14;
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    }
+    function hide() {
+      cur = -1;
+      tip.hidden = true;
+      Array.prototype.forEach.call(wrap.querySelectorAll('svg[data-items]'), function (svg) {
+        mark(svg, -1);
+        var line = svg.querySelector('.xhair');
+        if (line) line.classList.remove('on');
+      });
+    }
+    function readAt(e) {
+      var svg = shown();
+      var m = svg && svg.getScreenCTM();
+      if (!m) return;
+      var p = svg.createSVGPoint();
+      p.x = e.clientX;
+      p.y = e.clientY;
+      p = p.matrixTransform(m.inverse());
+      var area = JSON.parse(svg.getAttribute('data-plot')), across = svg.getAttribute('data-axis') !== 'y';
+      if (p.x < area[0] || p.x > area[2] || p.y < area[1] || p.y > area[3]) { hide(); return; }
+      var best = -1, gap = Infinity;
+      itemsOf(svg).forEach(function (it, i) {
+        var d = across ? Math.abs(it.x - p.x) : Math.abs(it.y - p.y);
+        if (d < gap) { gap = d; best = i; }
+      });
+      if (best !== cur) show(svg, best);
+    }
+    /* a mouse reads as it moves; a finger reads where it taps */
+    wrap.addEventListener('pointermove', readAt);
+    wrap.addEventListener('pointerdown', readAt);
+    wrap.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+    wrap.addEventListener('focus', function () { var svg = shown(); if (svg) show(svg, cur < 0 ? 0 : cur); });
+    wrap.addEventListener('blur', hide);
+    wrap.addEventListener('keydown', function (e) {
+      var svg = shown();
+      if (!svg) return;
+      var last = itemsOf(svg).length - 1, across = svg.getAttribute('data-axis') !== 'y';
+      var next = across ? 'ArrowRight' : 'ArrowDown', prev = across ? 'ArrowLeft' : 'ArrowUp', to = null;
+      if (e.key === next) to = Math.min(last, cur + 1);
+      else if (e.key === prev) to = Math.max(0, cur - 1);
+      else if (e.key === 'Home') to = 0;
+      else if (e.key === 'End') to = last;
+      else if (e.key === 'Escape') { hide(); return; }
+      if (to === null) return;
+      e.preventDefault();
+      show(svg, to);
+    });
+  });
+
   /* ---------- Print: folded answers are printed too ---------- */
   var folded = [];
   window.addEventListener('beforeprint', function () {

@@ -9,14 +9,15 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 
 | Chapter | What |
 |---|---|
-| 1. Speaker upgrade | twelve 165 mm sets compared for the factory head unit, the Focal PS 165 FSE, the adapter ring |
-| 2. Door damping | AQUA's pre-cut kit and video, 1:1 templates for both front doors |
-| 3. Spare-wheel well damping | Dynamat Xtreme, the 3D scan, a 15-piece cut plan on four 81 × 45 cm sheets |
-| 4. Spare wheel | why a 115-wide space saver on a short-offset wheel lies flat in the well |
-| 5. Road trip | 7,000 km fully loaded: route, photos, packing, emergency kit |
-| 6. Tyres and fuel | CrossClimate 3 in 195/55 R16, real-world fuel consumption |
-| 7. Paint, rust and floor noise | touch-up paint, the order of damping and cavity wax, underbody notes |
-| 8. Which Swift is this? | names and codes by market |
+| 1. Why this car | what mass costs in road tax, fuel and safety; lifecycle CO₂ against hybrids and electric cars, in two charts |
+| 2. Speaker upgrade | twelve 165 mm sets compared for the factory head unit, the Focal PS 165 FSE, the adapter ring |
+| 3. Door damping | AQUA's pre-cut kit and video, 1:1 templates for both front doors |
+| 4. Spare-wheel well damping | Dynamat Xtreme, the 3D scan, a 15-piece cut plan on four 81 × 45 cm sheets |
+| 5. Spare wheel | why a 115-wide space saver on a short-offset wheel lies flat in the well |
+| 6. Road trip | 7,000 km fully loaded: route, photos, packing, emergency kit |
+| 7. Tyres and fuel | four all-season tyres compared in 195/55 R16, real-world fuel consumption |
+| 8. Paint, rust and floor noise | touch-up paint, the order of damping and cavity wax, underbody notes |
+| 9. Which Swift is this? | names and codes by market |
 
 ## How the site is built
 
@@ -25,6 +26,7 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 | `src/content/*.html` | one file per page: settings as JSON in the first comment, then the page's HTML |
 | `src/site.json` | quick answers, downloads, updates, photo gallery, codes, donation and footer text, Turnstile site key |
 | `src/build.py` | turns the two above into `site/` (pages, `search.json`, `sitemap.xml`, `robots.txt`) |
+| `src/charts.json`, `src/charts.py` | the numbers of each chart, and the code that draws them as SVG in the page, with a table of the numbers |
 | `site/` | the published site: `assets/` (CSS, JS, fonts, images, 3D previews), `files/` (downloads), `_headers` |
 | `worker/index.js` | Cloudflare Worker: `POST /api/contact`; everything else is served from `site/` |
 | `wrangler.jsonc` | Worker settings |
@@ -32,7 +34,9 @@ Japan 5AA-ZCEDS / 5AA-ZDEDS / 5BA-ZCDDS / 5BA-ZDDDS, Europe "SWIFT VI (ZC, ZD)" 
 
 To change the site, edit `src/`, run `python3 src/build.py` and commit `src/` and `site/` together. Pushing to `main` deploys through Cloudflare Workers Builds (`npx wrangler deploy`). That needs the GitHub app "Cloudflare Workers and Pages" to have access to this repository (GitHub > Settings > Applications > Cloudflare Workers and Pages > Repository access). Without it a push builds nothing: then Workers & Pages > zabriskie-fyi > Deployments > View build history > Retry build deploys the latest `main`.
 
-Inside a page, `{{M}}` `{{R}}` `{{T}}` `{{U}}` `{{O}}` `{{I}}` are source tags (maker, retailer, press test, another owner or a shop, our own measurement or observation, our inference), `[[slug#id]]` links to a section with its number, `{{dl:files/x.pdf|Label}}` is a download button, `{{model:…}}` a 3D viewer and `{{youtube:…}}` a video that loads only on request. `build.py` explains all of them at the top.
+Inside a page, `{{M}}` `{{R}}` `{{T}}` `{{S}}` `{{U}}` `{{O}}` `{{I}}` are source tags (maker, retailer, press test, study or official source, another owner or a shop, our own measurement or observation, our inference), `[[slug#id]]` links to a section with its number, `{{dl:files/x.pdf|Label}}` is a download button, `{{model:…}}` a 3D viewer and `{{youtube:…}}` a video that loads only on request, and `{{chart:name}}` a chart from `charts.json`. `build.py` explains all of them at the top.
+
+A chapter's number is `num` in its settings and its colour is `stratum` (`--s1` to `--s9` in `site.css`), so a chapter put in front shifts the numbers but not the colours. Write links as `[[slug#id]]` without a typed chapter number: the build writes the number.
 
 No third-party requests until a visitor asks: fonts and the 3D viewer are served from the site, the YouTube video loads on play, and Cloudflare Turnstile loads only on the contact page. `site/_headers` enforces this with a Content-Security-Policy.
 

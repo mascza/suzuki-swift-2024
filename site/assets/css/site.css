@@ -32,7 +32,8 @@
   --caution-ink: #7a2e12;
   --caution-rule: #d9a58b;
 
-  /* Strata, top to bottom: pale tuff, golden mudstone, ochre, sienna, umber, mauve ash, slate, lava cap */
+  /* Strata, top to bottom: pale tuff, golden mudstone, ochre, sienna, umber, mauve ash, slate, lava cap.
+     --s9, sage ash, is the chapter put on top later (Why this car): a chapter keeps its colour ("stratum" in its settings). */
   --s1: #e9d9a6; --s1-ink: #3d3214;
   --s2: #dcb868; --s2-ink: #3a2b08;
   --s3: #c8953f; --s3-ink: #2f1f05;
@@ -41,6 +42,7 @@
   --s6: #9b8b9a; --s6-ink: #231c24;
   --s7: #66638a; --s7-ink: #fbfaff;
   --s8: #3e3330; --s8-ink: #fbf5ef;
+  --s9: #b9c3a0; --s9-ink: #232a17;
 
   --font: "Barlow", "Barlow fallback", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
   --font-cond: "Barlow Semi Condensed", "Barlow Semi Condensed fallback", "Barlow", "Arial Narrow", system-ui, sans-serif;
@@ -252,7 +254,7 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity: 1; }
 }
 .legend { font-size: 0.86rem; color: var(--muted); }
 .legend .tag { cursor: default; }
-/* A chapter without a Sources block (chapter 5): the legend still closes the chapter, so it gets the same rule and space. */
+/* A chapter without a Sources block (the road trip): the legend still closes the chapter, so it gets the same rule and space. */
 .content > :not(.sources) + .legend { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 
 /* tables */
@@ -274,7 +276,7 @@ td .sub { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 3
   /* With one-line headings the comparison needs 752px, more than the column has at 961 to 1084px and at 1241 to 1348px, where the Verdict column was cut off. Wrapped headings fit. */
   .compare thead th { white-space: normal; }
   .compare th:nth-child(4) { width: 22%; }
-  /* Chapter 8: the third column of every table starts at the same place and has room for the longer cells. */
+  /* Which Swift is this? (model codes): the third column of every table starts at the same place and has room for the longer cells. */
   .page-model-codes .tbl th:nth-child(3) { width: 45%; }
 }
 
@@ -286,6 +288,44 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; line-heigh
 .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; align-items: start; }
 .grid-2 > :first-child h3, .grid-2 > :first-child h4, .grid-2 > div > h3:first-child, .grid-2 > div > h4:first-child { margin-top: 0.6rem; }
 .diagram { max-width: 440px; width: 100%; }
+
+/* charts: charts.py draws each one twice; the box shows the wide drawing, or the narrow one when it is narrower than 521px.
+   Series colours checked for colour-blind separation and contrast on both papers (the dataviz palette validator). */
+.chart { position: relative; container-type: inline-size; --petrol: #b06d12; --electric: #4a58a6; --prod: #4b6829; --run: #92b065; }
+@media (prefers-color-scheme: dark) { .chart { --petrol: #c88a34; --electric: #8592d8; --prod: #a3c27a; --run: #56733a; } }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+.chart .chart-narrow { display: none; }
+@container (max-width: 520px) { .chart .chart-wide { display: none; } .chart .chart-narrow { display: block; } }
+.chart text { fill: var(--ink-2); }
+.chart .tick, .chart .axis-title { fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .strong, .chart .value { fill: var(--ink); font-weight: 600; }
+.chart .value { font-variant-numeric: tabular-nums; }
+.chart .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { stroke: var(--rule-strong); stroke-width: 1; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.petrol { stroke: var(--petrol); }
+.chart .line.electric { stroke: var(--electric); }
+.chart .dot, .chart .hdot { stroke: var(--paper); stroke-width: 2; }
+.chart .petrol:is(.dot, .hdot) { fill: var(--petrol); }
+.chart .electric:is(.dot, .hdot) { fill: var(--electric); }
+.chart .dot.hollow { fill: var(--paper); stroke: var(--petrol); }
+.chart .connector { stroke: var(--muted); stroke-width: 1; }
+.chart .seg.prod { fill: var(--prod); }
+.chart .seg.run { fill: var(--run); }
+.chart .hit { fill: transparent; }
+.chart :is(.xhair, .hdot) { opacity: 0; }
+.chart .xhair { stroke: var(--muted); stroke-width: 1; }
+.chart :is(.xhair, .hdot).on { opacity: 1; }
+.chart svg.hovering .bar:not(.on) { opacity: 0.5; }
+.chart:focus-visible { outline-offset: 6px; }
+.chart-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--paper); color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 6px 10px; font-size: 0.85rem; line-height: 1.45; white-space: nowrap; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.chart-tip .head { color: var(--muted); }
+.chart-tip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.content > details.chart-data { max-width: var(--wide); margin: -0.6rem 0 1.8rem; }
+details.chart-data summary { cursor: pointer; color: var(--link); font-size: 0.95rem; width: fit-content; }
+details.chart-data .tbl { margin-top: 0.6rem; }
+@media (forced-colors: active) { .chart :is(.line, .dot, .seg) { forced-color-adjust: none; } }
 
 /* buttons */
 .btn {
@@ -479,7 +519,7 @@ footer.site h2 { font-size: 1rem; margin: 0 0 8px; color: var(--ink); }
 footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 footer.site li { margin: 0; }
 footer.site p { margin: 0 0 8px; }
-.footer-strata { height: 8px; display: grid; grid-template-columns: repeat(8, 1fr); }
+.footer-strata { height: 8px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .footer-strata i { display: block; }
 
 /* ---------- 404 ---------- */
@@ -680,9 +720,9 @@ footer.site p { margin: 0 0 8px; }
 
 /* ---------- 961px and wider: what the review of the merged pages found ---------- */
 @media (min-width: 961px) {
-  /* Two headings left one word alone on their last line: the title of chapter 6 from 1057px ("consumption")
+  /* Two headings left one word alone on their last line: the title of Tyres and fuel from 1057px ("consumption")
      and a question on Quick answers ("Hybrid?"). These two break into lines of like length. Not for every
-     heading: the title of chapter 5 would then part "7,000" from "km". */
+     heading: the title of the road trip would then part "7,000" from "km". */
   .page-tyres-and-fuel .chapter-head h1, .faq-group .qa h3 { text-wrap: balance; }
   /* A download button at the end of a list item stands on a line of its own, not after the last word. */
   li > .btn { display: flex; width: fit-content; margin-top: 0.5rem; }

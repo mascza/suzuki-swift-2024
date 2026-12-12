@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://zabriskie.fyi/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/img/hero-1200.jpg</image:loc></image:image></url>
+  <url><loc>https://zabriskie.fyi/why-this-car/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://zabriskie.fyi/speakers/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/adapter-pattern.svg</image:loc></image:image></url>
   <url><loc>https://zabriskie.fyi/door-damping/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/door-damping-overview-right.png</image:loc></image:image></url>
   <url><loc>https://zabriskie.fyi/spare-wheel-well/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://zabriskie.fyi/assets/spare-well-cut-plan.jpg</image:loc></image:image><image:image><image:loc>https://zabriskie.fyi/assets/spare-well-paper-templates.jpg</image:loc></image:image></url>
